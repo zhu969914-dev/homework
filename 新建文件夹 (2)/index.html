@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030711">
+    <title>Canada &amp; United States | Business Culture</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --navy: #eff7ff;
+            --blue: #72baff;
+            --blue-light: rgba(13, 27, 47, 0.94);
+            --ink: #edf4ff;
+            --muted: #c4d2e5;
+            --white: #ffffff;
+            --red: #c83e4d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            margin: 0;
+            padding: 64px 24px;
+            background: linear-gradient(145deg, #030711, #070d1c 55%, #03050d);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .ambient-background {
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            overflow: hidden;
+            background-color: #030711;
+            pointer-events: none;
+        }
+
+        .ambient-background::before,
+        .ambient-background::after {
+            position: absolute;
+            width: 76vmax;
+            height: 76vmax;
+            border-radius: 50%;
+            content: "";
+            filter: blur(24px);
+            will-change: transform;
+            z-index: 0;
+        }
+
+        .ambient-background::before {
+            top: -38vmax;
+            left: -28vmax;
+            background: radial-gradient(circle, rgba(53, 71, 160, 0.22), rgba(43, 74, 151, 0.1) 42%, transparent 70%);
+            animation: ambient-drift-a 26s ease-in-out infinite alternate;
+        }
+
+        .ambient-background::after {
+            right: -34vmax;
+            bottom: -48vmax;
+            background: radial-gradient(circle, rgba(89, 49, 143, 0.18), rgba(31, 77, 134, 0.1) 44%, transparent 70%);
+            animation: ambient-drift-b 32s ease-in-out infinite alternate;
+        }
+
+        .starfield {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 22px 28px, rgba(255, 255, 255, 0.92) 99%, transparent 100%),
+                radial-gradient(1.3px 1.3px at 74px 116px, rgba(184, 213, 255, 0.84) 99%, transparent 100%),
+                radial-gradient(1.8px 1.8px at 160px 63px, rgba(255, 255, 255, 0.9) 99%, transparent 100%),
+                radial-gradient(0.8px 0.8px at 46px 92px, rgba(210, 228, 255, 0.62) 99%, transparent 100%),
+                radial-gradient(1px 1px at 108px 35px, rgba(255, 255, 255, 0.66) 99%, transparent 100%);
+            background-size: 180px 150px, 240px 190px, 320px 260px, 105px 120px, 155px 170px;
+            background-repeat: repeat;
+            animation: star-twinkle 7s ease-in-out infinite alternate;
+        }
+
+        .shooting-star {
+            position: absolute;
+            z-index: 3;
+            width: clamp(140px, 16vw, 260px);
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(145, 190, 255, 0.55), #ffffff);
+            box-shadow: 0 0 12px rgba(139, 190, 255, 0.95);
+            opacity: 0;
+            transform-origin: right center;
+            animation: meteor-flight 14s linear infinite;
+        }
+
+        .shooting-star::after {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 12px 3px rgba(174, 211, 255, 0.9);
+            content: "";
+            transform: translate(50%, -50%);
+        }
+
+        .shooting-star--one {
+            top: 14%;
+            left: 83%;
+            animation-delay: -10s;
+        }
+
+        .shooting-star--two {
+            top: 38%;
+            left: 60%;
+            width: clamp(110px, 13vw, 190px);
+            animation-duration: 19s;
+            animation-delay: -8s;
+        }
+
+        .shooting-star--three {
+            top: 63%;
+            left: 91%;
+            width: clamp(95px, 11vw, 170px);
+            animation-duration: 23s;
+            animation-delay: -10s;
+        }
+
+        .business-globe {
+            position: absolute;
+            z-index: 2;
+            top: -22vw;
+            right: -9vw;
+            width: min(68vw, 1050px);
+            aspect-ratio: 1;
+            opacity: 0.78;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            animation: globe-float 12s ease-in-out infinite alternate;
+        }
+
+        .business-globe__sphere {
+            position: absolute;
+            inset: 13%;
+            overflow: hidden;
+            border: 1px solid rgba(15, 58, 91, 0.72);
+            border-radius: 50%;
+            background: radial-gradient(circle at 34% 30%, #75b8e4 0%, #397ca9 48%, #153b5c 100%);
+            box-shadow: inset -38px -25px 65px rgba(6, 29, 53, 0.42), inset 12px 10px 32px rgba(255, 255, 255, 0.25), 0 0 45px rgba(37, 100, 145, 0.16);
+            transform-style: preserve-3d;
+        }
+
+        .business-globe__grid {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            animation: sphere-turn 42s linear infinite;
+        }
+
+        .business-globe__continents {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: #69d7b6;
+            stroke: rgba(222, 255, 245, 0.92);
+            stroke-linejoin: round;
+            stroke-width: 7;
+        }
+
+        .business-globe__meridian,
+        .business-globe__latitude {
+            position: absolute;
+            border: 1.5px solid rgba(210, 239, 255, 0.82);
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(160, 219, 255, 0.4);
+        }
+
+        .business-globe__meridian {
+            inset: 0 24%;
+        }
+
+        .business-globe__meridian--near {
+            transform: rotateY(55deg);
+        }
+
+        .business-globe__meridian--far {
+            transform: rotateY(-55deg);
+        }
+
+        .business-globe__latitude {
+            inset: 24% 0;
+            transform: rotateX(65deg);
+        }
+
+        .business-globe__latitude--north {
+            inset: 10% 0;
+            transform: rotateX(72deg);
+        }
+
+        .business-globe__latitude--south {
+            inset: 38% 0;
+            transform: rotateX(58deg);
+        }
+
+        .business-globe__orbit {
+            position: absolute;
+            inset: 26% -2%;
+            border: 1.5px solid rgba(48, 113, 159, 0.62);
+            border-radius: 50%;
+            transform: rotate(-28deg) rotateX(64deg);
+            animation: orbit-turn 22s linear infinite;
+        }
+
+        .business-globe__node {
+            position: absolute;
+            z-index: 1;
+            width: 9px;
+            height: 9px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            background: #ffd166;
+            box-shadow: 0 0 14px rgba(255, 209, 102, 0.82);
+            animation: node-pulse 3.2s ease-in-out infinite alternate;
+        }
+
+        .business-globe__node--one {
+            top: 28%;
+            left: 28%;
+        }
+
+        .business-globe__node--two {
+            top: 49%;
+            right: 23%;
+            animation-delay: 900ms;
+        }
+
+        .business-globe__node--three {
+            bottom: 23%;
+            left: 43%;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes globe-float {
+            from { transform: translate3d(0, 0, 0) rotate(-2deg); }
+            to { transform: translate3d(-1vw, 1vh, 0) rotate(2deg); }
+        }
+
+        @keyframes sphere-turn {
+            from { transform: rotateX(20deg) rotateZ(-23.5deg) rotateY(0deg); }
+            to { transform: rotateX(20deg) rotateZ(-23.5deg) rotateY(360deg); }
+        }
+
+        @keyframes orbit-turn {
+            from { transform: rotate(-28deg) rotateX(64deg); }
+            to { transform: rotate(332deg) rotateX(64deg); }
+        }
+
+        @keyframes node-pulse {
+            from { opacity: 0.65; transform: scale(0.82); }
+            to { opacity: 1; transform: scale(1.16); }
+        }
+
+        @keyframes star-twinkle {
+            from { opacity: 0.68; }
+            to { opacity: 1; }
+        }
+
+        @keyframes meteor-flight {
+            0%, 64% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0.18); }
+            66% { opacity: 1; transform: translate3d(-1vw, 1vh, 0) rotate(-35deg) scaleX(1); }
+            74% { opacity: 1; transform: translate3d(-8vw, 6vh, 0) rotate(-35deg) scaleX(0.9); }
+            82% { opacity: 0; transform: translate3d(-32vw, 24vh, 0) rotate(-35deg) scaleX(0.72); }
+            100% { opacity: 0; transform: translate3d(-32vw, 24vh, 0) rotate(-35deg) scaleX(0.18); }
+        }
+
+        @keyframes ambient-drift-a {
+            from { transform: translate3d(0, 0, 0) scale(0.94); }
+            to { transform: translate3d(13vw, 11vh, 0) scale(1.08); }
+        }
+
+        @keyframes ambient-drift-b {
+            from { transform: translate3d(0, 0, 0) scale(1.04); }
+            to { transform: translate3d(-12vw, -10vh, 0) scale(0.92); }
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 1320px);
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        header {
+            margin-bottom: 36px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(5, 10, 22, 0.78) 0%, rgba(5, 10, 22, 0.42) 48%, transparent 78%);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            line-height: 1.15;
+        }
+
+        .title-art {
+            position: relative;
+            display: inline-block;
+            width: min(100%, 700px);
+            padding: 0.08em 0.28em 0.16em;
+            border: 1px solid #e3c16e;
+            border-radius: 14px;
+            background: linear-gradient(105deg, #ffffff 4%, #bbc2cf 18%, #ffffff 32%, #8993a3 47%, #f8f9fc 56%, #c5cbd6 70%, #ffffff 84%, #a4adbc 96%);
+            background-size: 250% 100%;
+            background-position: 0 50%;
+            background-clip: text;
+            box-shadow: 0 0 22px rgba(219, 174, 79, 0.16), inset 0 0 16px rgba(255, 229, 170, 0.04);
+            -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.45);
+            -webkit-text-fill-color: transparent;
+            color: var(--navy);
+            cursor: pointer;
+            filter: drop-shadow(0 3px 8px rgba(170, 190, 218, 0.32));
+            font: inherit;
+            font-weight: 800;
+            transition: background-position 500ms ease, transform 250ms ease;
+        }
+
+        .title-art::after {
+            position: absolute;
+            right: 12%;
+            bottom: -0.12em;
+            left: 12%;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, transparent, #929baa, #ffffff, #bec5d0, transparent);
+            content: "";
+            transform: scaleX(0);
+            transition: transform 250ms ease;
+        }
+
+        .title-art:hover,
+        .title-art.is-active {
+            background-position: 100% 50%;
+            transform: translateY(-2px);
+        }
+
+        .title-art:hover::after,
+        .title-art:focus-visible::after,
+        .title-art.is-active::after {
+            transform: scaleX(1);
+        }
+
+        .title-art:focus-visible {
+            border-radius: 4px;
+            outline: 3px dashed var(--blue);
+            outline-offset: 7px;
+        }
+
+        .title-art.is-active .title-art__word {
+            animation: title-pop 500ms ease both;
+        }
+
+        .title-art.is-active .title-art__word:nth-child(2) {
+            animation-delay: 80ms;
+        }
+
+        .title-art.is-active .title-art__word:nth-child(3) {
+            animation-delay: 160ms;
+        }
+
+        @keyframes title-pop {
+            0%, 100% { transform: translateY(0); }
+            45% { transform: translateY(-8px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-background::before,
+            .ambient-background::after,
+            .starfield,
+            .shooting-star,
+            .business-globe,
+            .business-globe__grid,
+            .business-globe__orbit,
+            .business-globe__node {
+                animation: none;
+            }
+
+            .title-art,
+            .title-art::after {
+                transition: none;
+            }
+
+            .title-art:hover,
+            .title-art.is-active {
+                transform: none;
+            }
+
+            .title-art.is-active .title-art__word {
+                animation: none;
+            }
+        }
+
+        .intro {
+            max-width: 680px;
+            margin: 18px auto 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .landing-screen[hidden],
+        .main-site[hidden] {
+            display: none !important;
+        }
+
+        .landing-screen {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            width: min(100%, 1320px);
+            min-height: calc(100vh - 128px);
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .landing-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+            align-items: center;
+            gap: clamp(24px, 5vw, 72px);
+            padding: 28px 0;
+        }
+
+        .landing-copy {
+            position: relative;
+            z-index: 1;
+            animation: landing-rise 850ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+        }
+
+        .landing-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 18px;
+            color: #a9d8ff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .landing-kicker::before {
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e3c16e);
+            content: "";
+        }
+
+        .landing-title {
+            margin: 0;
+            font-size: clamp(3.25rem, 5.3vw, 4.8rem);
+            font-weight: 800;
+            letter-spacing: -0.065em;
+            line-height: 0.94;
+            text-wrap: balance;
+        }
+
+        .landing-title span {
+            display: block;
+        }
+
+        .landing-title__gold {
+            margin-top: 0.12em;
+            background: linear-gradient(100deg, #fff5d5 2%, #e8c66c 31%, #fff8e4 54%, #c3943f 76%, #fff0bd 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 24px rgba(227, 193, 110, 0.19));
+        }
+
+        .landing-subtitle {
+            margin: 22px 0 0;
+            color: #e8eff9;
+            font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+
+        .landing-description {
+            max-width: 590px;
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 1.04rem;
+            line-height: 1.75;
+        }
+
+        .landing-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 26px 0 30px;
+        }
+
+        .landing-highlight {
+            padding: 8px 12px;
+            border: 1px solid rgba(174, 207, 240, 0.22);
+            border-radius: 999px;
+            background: rgba(8, 19, 37, 0.66);
+            color: #dceaff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: inset 0 0 15px rgba(114, 186, 255, 0.035);
+        }
+
+        .landing-enter {
+            position: relative;
+            display: inline-flex;
+            min-height: 58px;
+            align-items: center;
+            gap: 24px;
+            overflow: hidden;
+            padding: 0 24px;
+            border: 1px solid rgba(255, 240, 194, 0.84);
+            border-radius: 999px;
+            background: linear-gradient(110deg, #f8e6a9 0%, #c89b42 42%, #f5df9a 100%);
+            color: #101623;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+            box-shadow: 0 8px 30px rgba(211, 165, 69, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.66);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .landing-enter::before {
+            position: absolute;
+            top: -40%;
+            bottom: -40%;
+            left: -45%;
+            width: 28%;
+            background: rgba(255, 255, 255, 0.45);
+            content: "";
+            filter: blur(8px);
+            transform: rotate(20deg);
+            transition: left 450ms ease;
+        }
+
+        .landing-enter:hover {
+            box-shadow: 0 12px 38px rgba(211, 165, 69, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+            transform: translateY(-2px);
+        }
+
+        .landing-enter:hover::before {
+            left: 120%;
+        }
+
+        .landing-enter:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        .landing-enter__arrow {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border: 1px solid rgba(16, 22, 35, 0.22);
+            border-radius: 50%;
+            font-size: 1.1rem;
+            transition: transform 180ms ease;
+        }
+
+        .landing-enter:hover .landing-enter__arrow {
+            transform: translateX(3px);
+        }
+
+        .landing-note {
+            margin: 14px 0 0;
+            color: rgba(196, 210, 229, 0.78);
+            font-size: 0.82rem;
+        }
+
+        .landing-visual {
+            position: relative;
+            display: grid;
+            min-height: 490px;
+            place-items: center;
+            isolation: isolate;
+            animation: landing-rise 1100ms 100ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+        }
+
+        .landing-visual::before,
+        .landing-visual::after {
+            position: absolute;
+            z-index: -1;
+            width: min(36vw, 440px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(123, 184, 232, 0.18);
+            border-radius: 50%;
+            content: "";
+            box-shadow: 0 0 70px rgba(61, 133, 190, 0.12), inset 0 0 50px rgba(61, 133, 190, 0.07);
+        }
+
+        .landing-visual::after {
+            width: min(27vw, 330px);
+            border-color: rgba(227, 193, 110, 0.22);
+            box-shadow: 0 0 65px rgba(227, 193, 110, 0.1), inset 0 0 38px rgba(227, 193, 110, 0.06);
+        }
+
+        .landing-orbit {
+            position: absolute;
+            width: min(40vw, 510px);
+            height: min(16vw, 205px);
+            border: 1px solid rgba(160, 202, 241, 0.5);
+            border-radius: 50%;
+            box-shadow: 0 0 18px rgba(114, 186, 255, 0.1);
+            transform: rotate(-24deg);
+            animation: landing-orbit-glow 5s ease-in-out infinite alternate;
+        }
+
+        .landing-orbit--tilted {
+            width: min(37vw, 460px);
+            height: min(29vw, 350px);
+            border-color: rgba(227, 193, 110, 0.35);
+            transform: rotate(55deg);
+            animation-delay: -2s;
+        }
+
+        .landing-orbit__core {
+            position: relative;
+            display: grid;
+            width: clamp(230px, 26vw, 330px);
+            aspect-ratio: 1;
+            align-content: center;
+            justify-items: center;
+            border: 1px solid rgba(201, 225, 251, 0.65);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 34% 27%, rgba(107, 177, 229, 0.34), transparent 34%),
+                radial-gradient(circle at 50% 52%, rgba(12, 31, 57, 0.95), rgba(3, 8, 19, 0.94) 70%);
+            box-shadow: 0 0 48px rgba(52, 136, 199, 0.23), inset 0 0 38px rgba(108, 182, 232, 0.14);
+            text-align: center;
+        }
+
+        .landing-orbit__core::before {
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(227, 193, 110, 0.28);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .landing-orbit__eyebrow {
+            position: relative;
+            margin: 0 0 12px;
+            color: #9dcaf3;
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+
+        .landing-orbit__title {
+            position: relative;
+            margin: 0;
+            color: #fff3d3;
+            font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            line-height: 1.25;
+            text-shadow: 0 0 20px rgba(241, 215, 143, 0.22);
+        }
+
+        .landing-orbit__caption {
+            position: relative;
+            margin: 10px 0 0;
+            color: #c4d2e5;
+            font-size: 0.8rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .landing-country {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 14px;
+            border: 1px solid rgba(208, 227, 249, 0.45);
+            border-radius: 999px;
+            background: rgba(5, 14, 29, 0.9);
+            color: #eef6ff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.32), 0 0 20px rgba(114, 186, 255, 0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        .landing-country::before {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #e45c65;
+            box-shadow: 0 0 12px rgba(228, 92, 101, 0.8);
+            content: "";
+        }
+
+        .landing-country--canada {
+            top: 18%;
+            left: 0;
+        }
+
+        .landing-country--united-states {
+            right: -2%;
+            bottom: 20%;
+        }
+
+        .landing-country--united-states::before {
+            background: #72baff;
+            box-shadow: 0 0 12px rgba(114, 186, 255, 0.8);
+        }
+
+        .landing-country__code {
+            color: #f1d78f;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+        }
+
+        @keyframes landing-rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes landing-orbit-glow {
+            from { opacity: 0.55; filter: drop-shadow(0 0 1px rgba(114, 186, 255, 0.2)); }
+            to { opacity: 1; filter: drop-shadow(0 0 8px rgba(114, 186, 255, 0.38)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .landing-copy,
+            .landing-visual,
+            .landing-orbit {
+                animation: none;
+            }
+
+            .landing-enter,
+            .landing-enter::before,
+            .landing-enter__arrow {
+                transition: none;
+            }
+
+            .landing-enter:hover,
+            .landing-enter:hover .landing-enter__arrow {
+                transform: none;
+            }
+        }
+
+        .page-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 26px;
+            padding: 8px;
+            border: 1px solid rgba(164, 193, 226, 0.2);
+            border-radius: 16px;
+            background: rgba(5, 12, 25, 0.86);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(8px);
+        }
+
+        .page-tab {
+            min-height: 46px;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+        }
+
+        .page-tab:hover {
+            border-color: rgba(227, 193, 110, 0.35);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .page-tab[aria-selected="true"] {
+            border-color: rgba(227, 193, 110, 0.72);
+            background: linear-gradient(135deg, rgba(227, 193, 110, 0.18), rgba(114, 186, 255, 0.1));
+            color: #fff2cb;
+            box-shadow: inset 0 0 18px rgba(227, 193, 110, 0.06);
+        }
+
+        .page-tab:focus-visible {
+            outline: 2px solid #f1d78f;
+            outline-offset: 3px;
+        }
+
+        .page-panel[hidden] {
+            display: none !important;
+        }
+
+        .page-panel > .content-section:first-child {
+            margin-top: 0;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .country-card {
+            padding: 26px;
+            border: 1px solid #d6e2ef;
+            border-top: 4px solid var(--blue);
+            border-radius: 14px;
+            background-color: var(--white);
+            background-position: center;
+            background-size: cover;
+            box-shadow: 0 12px 30px rgba(16, 42, 67, 0.08);
+            cursor: pointer;
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+
+        .country-card__content {
+            border-radius: 8px;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .country-card .country-card__content h2,
+        .country-card .country-card__content h3,
+        .country-card .country-card__content p {
+            color: #ffffff;
+        }
+
+        .country-card--canada {
+            background-image: url("./images/canada.jpg");
+        }
+
+        .country-card--united-states {
+            background-image: url("./images/united-states.jpg");
+        }
+
+        .country-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(16, 42, 67, 0.14);
+        }
+
+        .country-card:focus-visible {
+            outline: 3px solid #6ea8e5;
+            outline-offset: 4px;
+        }
+
+        .country-card:first-child {
+            border-top-color: var(--red);
+        }
+
+        .country-card h2 {
+            margin: 0 0 18px;
+            color: var(--navy);
+            font-size: 1.4rem;
+        }
+
+        .country-card h3 {
+            margin: 18px 0 6px;
+            color: var(--blue);
+            font-size: 0.9rem;
+        }
+
+        .country-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .country-card__cta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.42);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .country-dialog {
+            position: relative;
+            width: min(92vw, 660px);
+            max-height: 84vh;
+            overflow-y: auto;
+            margin: auto;
+            padding: clamp(24px, 4vw, 38px);
+            border: 1px solid rgba(227, 193, 110, 0.78);
+            border-radius: 20px;
+            background:
+                radial-gradient(ellipse at top right, rgba(39, 82, 122, 0.28), transparent 52%),
+                #07101f;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.62), 0 0 28px rgba(219, 174, 79, 0.12);
+            color: var(--ink);
+        }
+
+        .country-dialog::backdrop {
+            background: rgba(1, 4, 12, 0.56);
+            backdrop-filter: blur(2px);
+        }
+
+        .country-dialog__close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 1px solid rgba(227, 193, 110, 0.55);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 1.4rem;
+        }
+
+        .country-dialog__close:focus-visible,
+        .country-dialog__dismiss:focus-visible {
+            outline: 2px solid #f1d78f;
+            outline-offset: 3px;
+        }
+
+        .country-dialog h2 {
+            margin: 0 52px 10px 0;
+            color: #f7f9fc;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+        }
+
+        .country-dialog__summary,
+        .country-dialog__business {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .country-dialog__facts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .country-dialog__facts div {
+            padding: 14px;
+            border: 1px solid rgba(164, 193, 226, 0.16);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .country-dialog__facts dt {
+            margin-bottom: 6px;
+            color: var(--blue);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .country-dialog__facts dd {
+            margin: 0;
+            color: #f0f5fc;
+            line-height: 1.45;
+        }
+
+        .country-dialog h3 {
+            margin: 0 0 8px;
+            color: #f1d78f;
+            font-size: 1.05rem;
+        }
+
+        .country-dialog__business {
+            margin: 0;
+        }
+
+        .country-dialog__dismiss {
+            display: block;
+            min-width: 120px;
+            margin: 26px 0 0 auto;
+            padding: 10px 18px;
+            border: 1px solid rgba(227, 193, 110, 0.78);
+            border-radius: 999px;
+            background: rgba(227, 193, 110, 0.1);
+            color: #fff2cb;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .country-card {
+                transition: none;
+            }
+
+            .page-tab {
+                transition: none;
+            }
+
+            .radar-series,
+            .radar-label-hitarea {
+                transition: none;
+            }
+        }
+
+        .note {
+            margin: 24px 0 0;
+            padding: 16px 20px;
+            border-left: 3px solid var(--blue);
+            border-radius: 6px;
+            background: var(--blue-light);
+            color: var(--ink);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            margin-top: 42px;
+            padding: clamp(20px, 3.5vw, 34px);
+            border: 1px solid rgba(164, 193, 226, 0.2);
+            border-radius: 20px;
+            background: rgba(5, 12, 25, 0.88);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .content-section__heading {
+            margin: 0;
+            color: #f7f9fc;
+            font-size: clamp(1.45rem, 3vw, 2rem);
+        }
+
+        .content-section__intro {
+            max-width: 760px;
+            margin: 10px 0 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .citation {
+            color: #f1d78f;
+            text-decoration-color: rgba(241, 215, 143, 0.6);
+            text-underline-offset: 3px;
+        }
+
+        .protocol,
+        .dimension {
+            overflow: hidden;
+            border: 1px solid rgba(164, 193, 226, 0.2);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .protocol + .protocol,
+        .dimension + .dimension {
+            margin-top: 12px;
+        }
+
+        .protocol > summary,
+        .dimension > summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            color: #f7f9fc;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .protocol > summary::-webkit-details-marker,
+        .dimension > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .protocol > summary::after,
+        .dimension > summary::after {
+            flex: 0 0 auto;
+            color: #f1d78f;
+            content: "+";
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .protocol[open] > summary::after,
+        .dimension[open] > summary::after {
+            content: "−";
+        }
+
+        .protocol > summary:focus-visible,
+        .dimension > summary:focus-visible {
+            outline: 2px solid #f1d78f;
+            outline-offset: -3px;
+        }
+
+        .protocol__index {
+            margin-right: 10px;
+            color: #f1d78f;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+        }
+
+        .protocol__body {
+            padding: 0 20px 20px;
+        }
+
+        .protocol__columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .protocol__country {
+            padding: 16px;
+            border: 1px solid rgba(164, 193, 226, 0.15);
+            border-radius: 12px;
+            background: rgba(2, 8, 18, 0.54);
+        }
+
+        .protocol__country h3 {
+            margin: 0 0 8px;
+            color: #9bd5ff;
+            font-size: 1rem;
+        }
+
+        .protocol__country p,
+        .protocol__takeaway {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .protocol__takeaway {
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-left: 2px solid #e3c16e;
+            border-radius: 4px;
+            background: rgba(227, 193, 110, 0.07);
+        }
+
+        .protocol__takeaway strong {
+            color: #f1d78f;
+        }
+
+        .dimension-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 22px;
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .dimension-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dimension-legend i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #64c8ff;
+        }
+
+        .dimension-legend span:last-child i {
+            background: #f1c96e;
+        }
+
+        .radar-chart-section {
+            margin: 28px 0 34px;
+            padding: clamp(16px, 2.8vw, 26px);
+            border: 1px solid rgba(164, 193, 226, 0.2);
+            border-radius: 16px;
+            background:
+                radial-gradient(ellipse at 18% 0%, rgba(35, 101, 148, 0.12), transparent 54%),
+                rgba(255, 255, 255, 0.025);
+        }
+
+        .radar-chart-section h3 {
+            margin: 0 0 8px;
+            color: #f7f9fc;
+            font-size: 1.2rem;
+        }
+
+        .radar-chart-section__intro,
+        .radar-chart-section__source {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .radar-chart-section__intro {
+            margin: 0 0 16px;
+        }
+
+        .radar-toggle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .radar-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 40px;
+            padding: 8px 14px;
+            border: 1px solid rgba(164, 193, 226, 0.24);
+            border-radius: 999px;
+            background: rgba(2, 8, 18, 0.58);
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .radar-toggle::before {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #64c8ff;
+            content: "";
+        }
+
+        .radar-toggle[data-radar-toggle="united-states"]::before {
+            background: #f1c96e;
+        }
+
+        .radar-toggle[aria-pressed="false"] {
+            opacity: 0.55;
+            text-decoration: line-through;
+        }
+
+        .radar-toggle:focus-visible {
+            outline: 2px solid #f1d78f;
+            outline-offset: 3px;
+        }
+
+        .radar-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.72fr);
+            align-items: center;
+            gap: 18px;
+        }
+
+        .radar-chart {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .radar-grid {
+            fill: none;
+            stroke: rgba(190, 211, 236, 0.2);
+            stroke-width: 1;
+        }
+
+        .radar-axis {
+            stroke: rgba(190, 211, 236, 0.24);
+            stroke-width: 1;
+        }
+
+        .radar-selected-axis {
+            stroke: rgba(241, 215, 143, 0.7);
+            stroke-dasharray: 4 5;
+            stroke-width: 1.5;
+        }
+
+        .radar-grid-value {
+            fill: #aabbd0;
+            font-size: 11px;
+        }
+
+        .radar-series {
+            stroke-width: 3;
+            stroke-linejoin: round;
+            transition: opacity 180ms ease;
+        }
+
+        .radar-series--canada {
+            fill: rgba(83, 190, 245, 0.2);
+            stroke: #64c8ff;
+        }
+
+        .radar-series--us {
+            fill: rgba(241, 201, 110, 0.16);
+            stroke: #f1c96e;
+        }
+
+        .radar-marker {
+            stroke: #07101f;
+            stroke-width: 1.5;
+        }
+
+        .radar-marker--canada {
+            fill: #64c8ff;
+        }
+
+        .radar-marker--us {
+            fill: #f1c96e;
+        }
+
+        .radar-label-button {
+            cursor: pointer;
+            outline: none;
+        }
+
+        .radar-label-hitarea {
+            fill: rgba(5, 12, 25, 0.82);
+            stroke: rgba(164, 193, 226, 0.28);
+            stroke-width: 1;
+            transition: fill 150ms ease, stroke 150ms ease;
+        }
+
+        .radar-label-button text {
+            fill: #e8f1fc;
+            font-size: 12px;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .radar-label-button[aria-pressed="true"] .radar-label-hitarea,
+        .radar-label-button:hover .radar-label-hitarea,
+        .radar-label-button:focus-visible .radar-label-hitarea {
+            fill: rgba(227, 193, 110, 0.18);
+            stroke: #f1d78f;
+            stroke-width: 1.5;
+        }
+
+        .radar-insight {
+            min-height: 190px;
+            padding: 20px;
+            border: 1px solid rgba(227, 193, 110, 0.35);
+            border-radius: 14px;
+            background: rgba(2, 8, 18, 0.7);
+        }
+
+        .radar-insight__eyebrow {
+            margin: 0 0 8px;
+            color: #f1d78f;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .radar-insight h4 {
+            margin: 0 0 12px;
+            color: #f7f9fc;
+            font-size: 1.12rem;
+        }
+
+        .radar-insight__scores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .radar-insight__score {
+            padding: 6px 10px;
+            border: 1px solid rgba(164, 193, 226, 0.18);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .radar-insight__score strong {
+            margin-left: 4px;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .radar-insight__text {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .radar-chart-section__source {
+            margin: 14px 0 0;
+            font-size: 0.82rem;
+        }
+
+        .dimension-breakdown-title {
+            margin: 28px 0 14px;
+            color: #f7f9fc;
+            font-size: 1.15rem;
+        }
+
+        .dimension__summary {
+            display: block !important;
+        }
+
+        .dimension__title {
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .dimension__summary::after {
+            float: right;
+            margin: -2px 0 0 12px;
+        }
+
+        .dimension__bar-row {
+            display: grid;
+            grid-template-columns: minmax(82px, 120px) minmax(70px, 1fr) 34px;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 400;
+        }
+
+        .dimension__track {
+            height: 8px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .dimension__bar {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #258ec7, #64c8ff);
+        }
+
+        .dimension__bar--us {
+            background: linear-gradient(90deg, #b27b24, #f1c96e);
+        }
+
+        .dimension__score {
+            color: #f7f9fc;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        .dimension__explanation {
+            padding: 0 20px 18px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .dimension__explanation p {
+            margin: 0;
+        }
+
+        .references {
+            margin: 42px 0 20px;
+            padding: 26px clamp(20px, 3.5vw, 34px);
+            border-top: 1px solid rgba(227, 193, 110, 0.5);
+            color: var(--muted);
+        }
+
+        .references h2 {
+            margin: 0 0 16px;
+            color: #f7f9fc;
+            font-size: 1.35rem;
+        }
+
+        .references ol {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .references li {
+            padding-left: 4px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+
+        .references li + li {
+            margin-top: 12px;
+        }
+
+        .references a {
+            color: #9bd5ff;
+            text-underline-offset: 3px;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 40px 18px;
+            }
+
+            .business-globe {
+                top: -32vw;
+                right: -45vw;
+                width: 120vw;
+                opacity: 0.38;
+            }
+
+            .landing-screen {
+                min-height: calc(100vh - 80px);
+            }
+
+            .landing-hero {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 18px 0;
+            }
+
+            .landing-copy {
+                text-align: center;
+            }
+
+            .landing-kicker {
+                justify-content: center;
+                font-size: 0.67rem;
+                letter-spacing: 0.15em;
+                flex-wrap: wrap;
+                text-align: center;
+            }
+
+            .landing-title {
+                font-size: clamp(2.8rem, 11vw, 4.6rem);
+            }
+
+            .landing-title__gold {
+                font-size: clamp(2rem, 9.5vw, 3.8rem);
+            }
+
+            .landing-description {
+                margin-right: auto;
+                margin-left: auto;
+                font-size: 0.96rem;
+            }
+
+            .landing-highlights {
+                justify-content: center;
+                margin: 20px 0 24px;
+            }
+
+            .landing-enter {
+                min-height: 54px;
+            }
+
+            .landing-visual {
+                min-height: min(105vw, 400px);
+            }
+
+            .landing-visual::before {
+                width: min(78vw, 340px);
+            }
+
+            .landing-visual::after {
+                width: min(59vw, 260px);
+            }
+
+            .landing-orbit {
+                width: min(80vw, 360px);
+                height: min(39vw, 180px);
+            }
+
+            .landing-orbit--tilted {
+                width: min(68vw, 320px);
+                height: min(55vw, 260px);
+            }
+
+            .landing-orbit__core {
+                width: clamp(220px, 62vw, 290px);
+            }
+
+            .landing-country--canada {
+                top: 12%;
+                left: 2%;
+            }
+
+            .landing-country--united-states {
+                right: 0;
+                bottom: 12%;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .page-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+                padding: 7px;
+            }
+
+            .page-tab {
+                min-height: 44px;
+                padding: 9px 8px;
+                font-size: 0.9rem;
+            }
+
+            .country-dialog__facts {
+                grid-template-columns: 1fr;
+            }
+
+            .protocol__columns {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-chart {
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+            .radar-insight {
+                min-height: 0;
+            }
+
+            .dimension__bar-row {
+                grid-template-columns: 86px minmax(48px, 1fr) 30px;
+                gap: 7px;
+                font-size: 0.76rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-background" aria-hidden="true">
+        <div class="business-globe">
+            <div class="business-globe__sphere">
+                <div class="business-globe__grid">
+                    <svg class="business-globe__continents" viewBox="0 0 1000 1000" aria-hidden="true">
+                        <path d="M142 263 116 245 88 256 99 278 125 285 143 277Z M145 292 160 273 181 258 211 246 243 239 274 247 299 237 332 249 360 258 387 281 399 303 383 317 359 307 344 326 319 331 307 354 284 366 272 392 247 406 235 434 216 451 199 429 206 404 185 382 176 353 153 339 139 316 120 304Z M257 399 277 405 290 421 309 433 323 452 307 464 290 451 278 436 263 425Z M331 207 359 194 383 205 391 228 374 244 350 237 337 224Z"/>
+                        <path d="M321 454 344 443 369 448 391 461 405 484 397 510 412 533 403 558 415 581 400 608 390 638 379 669 361 699 350 736 331 766 316 747 313 718 301 690 305 659 292 632 295 603 282 575 289 548 274 521 281 493 269 472 287 459Z"/>
+                        <path d="M469 314 488 293 514 289 529 300 550 294 568 306 587 300 607 313 598 333 579 339 563 331 545 340 529 329 510 339 492 332Z M507 351 532 340 554 349 573 370 584 399 579 430 591 462 581 495 590 525 575 560 564 593 548 626 533 659 514 648 504 616 491 588 495 558 478 531 484 501 473 470 486 444 479 414 489 384Z"/>
+                        <path d="M594 290 621 271 654 268 679 279 706 270 737 282 762 276 792 294 824 302 844 323 829 346 803 352 788 373 763 367 744 385 718 378 697 399 671 391 651 408 629 392 611 373 590 367 578 344 590 326Z M738 420 759 410 780 418 791 436 779 449 758 443Z"/>
+                        <path d="M744 618 773 608 803 616 824 636 819 660 797 675 769 668 750 648Z M876 382 887 376 894 386 888 398Z M618 229 627 222 635 229 630 238Z"/>
+                    </svg>
+                    <span class="business-globe__meridian"></span>
+                    <span class="business-globe__meridian business-globe__meridian--near"></span>
+                    <span class="business-globe__meridian business-globe__meridian--far"></span>
+                    <span class="business-globe__latitude"></span>
+                    <span class="business-globe__latitude business-globe__latitude--north"></span>
+                    <span class="business-globe__latitude business-globe__latitude--south"></span>
+                    <span class="business-globe__node business-globe__node--one"></span>
+                    <span class="business-globe__node business-globe__node--two"></span>
+                    <span class="business-globe__node business-globe__node--three"></span>
+                </div>
+            </div>
+            <span class="business-globe__orbit"></span>
+        </div>
+        <div class="starfield" aria-hidden="true"></div>
+        <span class="shooting-star shooting-star--one" aria-hidden="true"></span>
+        <span class="shooting-star shooting-star--two" aria-hidden="true"></span>
+        <span class="shooting-star shooting-star--three" aria-hidden="true"></span>
+    </div>
+    <section class="landing-screen" id="landing-screen" aria-labelledby="landing-title">
+        <div class="landing-hero">
+            <div class="landing-copy">
+                <p class="landing-kicker">Global Business • Cultural Perspectives</p>
+                <h1 class="landing-title" id="landing-title">
+                    <span>Business</span>
+                    <span class="landing-title__gold">Without Borders</span>
+                </h1>
+                <p class="landing-subtitle">Canada &amp; the United States</p>
+                <p class="landing-description">
+                    Explore how business etiquette, communication, and cultural values shape
+                    collaboration across North America.
+                </p>
+                <div class="landing-highlights" aria-label="What you can explore">
+                    <span class="landing-highlight">5 Business Protocols</span>
+                    <span class="landing-highlight">Interactive Hofstede Radar</span>
+                    <span class="landing-highlight">APA-Cited Insights</span>
+                </div>
+                <button class="landing-enter" id="enter-homepage" type="button">
+                    <span>Enter the Experience</span>
+                    <span class="landing-enter__arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="landing-note">An interactive comparison of Canada and the United States</p>
+            </div>
+            <div class="landing-visual" aria-hidden="true">
+                <span class="landing-orbit"></span>
+                <span class="landing-orbit landing-orbit--tilted"></span>
+                <div class="landing-orbit__core">
+                    <p class="landing-orbit__eyebrow">CROSS-BORDER PERSPECTIVES</p>
+                    <p class="landing-orbit__title">CANADA<br>&amp;<br>UNITED STATES</p>
+                    <p class="landing-orbit__caption">Culture • Commerce • Connection</p>
+                </div>
+                <span class="landing-country landing-country--canada"><span class="landing-country__code">01</span> Canada</span>
+                <span class="landing-country landing-country--united-states"><span class="landing-country__code">02</span> United States</span>
+            </div>
+        </div>
+    </section>
+    <div class="main-site" id="main-site" hidden>
+    <main>
+        <header>
+            <p class="eyebrow">Global Business • Cultural Perspectives</p>
+            <h1>
+                <button class="title-art" id="title-art" type="button" aria-label="Animate the title: Canada and United States business culture" aria-pressed="false">
+                    <span class="title-art__word">Canada</span>
+                    <span class="title-art__word">&amp;</span>
+                    <span class="title-art__word">United States</span>
+                </button>
+            </h1>
+            <p class="intro">
+                A practical comparison of five business protocols and Hofstede's six cultural dimensions.
+                Select a topic to explore where Canadian and U.S. practices overlap and where emphasis may differ.
+            </p>
+        </header>
+
+        <nav class="page-nav" role="tablist" aria-label="Page navigation">
+            <button class="page-tab" id="tab-basic-info" type="button" role="tab" aria-selected="true" aria-controls="page-basic-info" tabindex="0">Country Information</button>
+            <button class="page-tab" id="tab-protocols" type="button" role="tab" aria-selected="false" aria-controls="page-protocols" tabindex="-1">Business Etiquette</button>
+            <button class="page-tab" id="tab-hofstede" type="button" role="tab" aria-selected="false" aria-controls="page-hofstede" tabindex="-1">Hofstede Dimensions</button>
+            <button class="page-tab" id="tab-references" type="button" role="tab" aria-selected="false" aria-controls="page-references" tabindex="-1">APA References</button>
+        </nav>
+
+        <section class="page-panel" id="page-basic-info" role="tabpanel" aria-labelledby="tab-basic-info" tabindex="0" data-page-view>
+            <section class="content-section" aria-labelledby="basic-info-title">
+                <h2 class="content-section__heading" id="basic-info-title">Country Basic Information</h2>
+                <p class="content-section__intro">Select Canada or the United States to view its capital, region, currency, languages, and business overview.</p>
+        <section class="comparison" aria-label="Business culture comparison">
+            <article class="country-card country-card--canada" data-country="canada" tabindex="0" role="button" aria-label="View basic information about Canada" aria-haspopup="dialog" aria-controls="country-dialog" aria-expanded="false">
+                <div class="country-card__content">
+                    <h2>Canada</h2>
+                    <h3>Communication</h3>
+                    <p>Often polite, collaborative, and attentive to respect and inclusion.</p>
+                    <h3>Decision-Making</h3>
+                    <p>Input from colleagues is commonly welcomed before a decision is finalized.</p>
+                    <h3>Professional Etiquette</h3>
+                    <p>Punctuality, a respectful tone, and a balanced work environment are valued.</p>
+                </div>
+                <span class="country-card__cta">View basic information <span aria-hidden="true">→</span></span>
+            </article>
+
+            <article class="country-card country-card--united-states" data-country="united-states" tabindex="0" role="button" aria-label="View basic information about the United States" aria-haspopup="dialog" aria-controls="country-dialog" aria-expanded="false">
+                <div class="country-card__content">
+                    <h2>United States</h2>
+                    <h3>Communication</h3>
+                    <p>Often direct and confident, with a focus on clarity and practical outcomes.</p>
+                    <h3>Decision-Making</h3>
+                    <p>Teams may prioritize speed, individual initiative, and measurable results.</p>
+                    <h3>Professional Etiquette</h3>
+                    <p>Networking, clear goals, and proactive participation are often important.</p>
+                </div>
+                <span class="country-card__cta">View basic information <span aria-hidden="true">→</span></span>
+            </article>
+        </section>
+
+        <p class="note">
+            The assignment cautions that the United States and Canada are culturally similar. This comparison
+            keeps the requested U.S. pairing and makes those similarities explicit. National scores and etiquette
+            examples describe broad tendencies, not rules for individuals or every organization (The Culture Factor Group Oy, n.d.).
+        </p>
+            </section>
+        </section>
+
+        <section class="page-panel" id="page-protocols" role="tabpanel" aria-labelledby="tab-protocols" tabindex="0" data-page-view hidden>
+        <section class="content-section" aria-labelledby="protocols-title">
+            <h2 class="content-section__heading" id="protocols-title">Business Etiquette Comparison</h2>
+            <p class="content-section__intro">
+                Open each topic for a side-by-side overview. Both countries share many mainstream North American
+                workplace conventions; regional, industry, organizational, and individual differences matter.
+                The examples are practical generalizations, not prescriptions
+                (Vancouver Island University, n.d.; The Culture Factor Group Oy, n.d.).
+            </p>
+
+            <details class="protocol" open>
+                <summary><span><span class="protocol__index">01</span>Greetings and introductions</span></summary>
+                <div class="protocol__body">
+                    <div class="protocol__columns">
+                        <article class="protocol__country">
+                            <h3>Canada</h3>
+                            <p>A courteous greeting, a brief handshake where customary, and clear introductions are safe defaults. Use a person's stated name and pronunciation; in bilingual or multicultural settings, follow their language preference (The Culture Factor Group Oy, n.d.).</p>
+                        </article>
+                        <article class="protocol__country">
+                            <h3>United States</h3>
+                            <p>A brief handshake and a confident, friendly introduction are common in formal business settings. First names may be adopted quickly, but mirror the other person's level of formality.</p>
+                        </article>
+                    </div>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> The opening is similar in both countries. A respectful greeting and attentive listening matter more than performing a stereotype.</p>
+                </div>
+            </details>
+
+            <details class="protocol">
+                <summary><span><span class="protocol__index">02</span>Communication style</span></summary>
+                <div class="protocol__body">
+                    <div class="protocol__columns">
+                        <article class="protocol__country">
+                            <h3>Canada</h3>
+                            <p>Professional communication is generally clear and practical, with courtesy and tact helping keep disagreement constructive. Canada's low power-distance score is associated with accessible managers and information-sharing (The Culture Factor Group Oy, n.d.).</p>
+                        </article>
+                        <article class="protocol__country">
+                            <h3>United States</h3>
+                            <p>Communication is often informal, direct, and participative. Individuals may be expected to state their view, show initiative, and connect proposals to concrete outcomes (The Culture Factor Group Oy, n.d.).</p>
+                        </article>
+                    </div>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Both value clarity and participation. The U.S. style may sound more self-promotional or emphatic; in either country, adapt to the person and organization.</p>
+                </div>
+            </details>
+
+            <details class="protocol">
+                <summary><span><span class="protocol__index">03</span>Punctuality and time</span></summary>
+                <div class="protocol__body">
+                    <div class="protocol__columns">
+                        <article class="protocol__country">
+                            <h3>Canada</h3>
+                            <p>Arrive on time for appointments and meetings. If delayed, send a prompt message with a realistic arrival estimate; do not assume a meeting can simply run late.</p>
+                        </article>
+                        <article class="protocol__country">
+                            <h3>United States</h3>
+                            <p>Be on time and respect scheduled start and end times. Calendars are often tightly managed, so raise schedule conflicts early and keep updates concise.</p>
+                        </article>
+                    </div>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Punctuality is a strong shared expectation. Build in travel time and communicate proactively in both countries (Vancouver Island University, n.d.).</p>
+                </div>
+            </details>
+
+            <details class="protocol">
+                <summary><span><span class="protocol__index">04</span>Meeting arrangements</span></summary>
+                <div class="protocol__body">
+                    <div class="protocol__columns">
+                        <article class="protocol__country">
+                            <h3>Canada</h3>
+                            <p>Send an agenda and relevant materials in advance. Meetings commonly allow time for questions and input; confirm responsibilities and next steps before closing.</p>
+                        </article>
+                        <article class="protocol__country">
+                            <h3>United States</h3>
+                            <p>State the objective, prepare supporting evidence, and keep discussion focused on decisions or actions. Participants may be expected to contribute ideas and clearly own follow-up tasks.</p>
+                        </article>
+                    </div>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Preparation and participation are valued in both. A concise agenda, clear decision owner, and written action items work well across the border (Vancouver Island University, n.d.).</p>
+                </div>
+            </details>
+
+            <details class="protocol">
+                <summary><span><span class="protocol__index">05</span>Negotiation and decision-making</span></summary>
+                <div class="protocol__body">
+                    <div class="protocol__columns">
+                        <article class="protocol__country">
+                            <h3>Canada</h3>
+                            <p>Use evidence and a respectful, collaborative tone. Invite relevant stakeholders' input, explain trade-offs, and make the decision process and approval steps explicit.</p>
+                        </article>
+                        <article class="protocol__country">
+                            <h3>United States</h3>
+                            <p>Present a clear proposal, measurable value, and a direct ask. Self-advocacy and individual initiative may be more visible; confirm who has authority to approve terms.</p>
+                        </article>
+                    </div>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Both expect a credible case and clear next steps. The U.S. profile is somewhat more achievement-oriented, but do not infer an individual's negotiation style from a country score alone (The Culture Factor Group Oy, n.d.).</p>
+                </div>
+            </details>
+        </section>
+        </section>
+
+        <section class="page-panel" id="page-hofstede" role="tabpanel" aria-labelledby="tab-hofstede" tabindex="0" data-page-view hidden>
+        <section class="content-section" aria-labelledby="hofstede-title">
+            <h2 class="content-section__heading" id="hofstede-title">Hofstede's Six Dimensions</h2>
+            <p class="content-section__intro">
+                Scores are on a 0–100 index scale; they are not percentages or measurements of an individual.
+                The official comparison tool explains that country scores are relative generalizations and reports
+                its latest IDV/LTO update as October 16, 2023 (The Culture Factor Group Oy, n.d.; Hofstede, 2011).
+                Open a dimension for a brief interpretation.
+            </p>
+            <section class="radar-chart-section" aria-labelledby="radar-chart-title">
+                <h3 id="radar-chart-title">Interactive Six-Dimension Radar Chart</h3>
+                <p class="radar-chart-section__intro">
+                    Compare the country profiles across all six dimensions. Select a label around the hexagon
+                    to inspect its scores, or use the buttons to show and hide either country's shape.
+                </p>
+                <div class="radar-toggle-row" role="group" aria-label="Show or hide country profiles">
+                    <button class="radar-toggle" type="button" data-radar-toggle="canada" aria-controls="hofstede-radar" aria-pressed="true">Canada</button>
+                    <button class="radar-toggle" type="button" data-radar-toggle="united-states" aria-controls="hofstede-radar" aria-pressed="true">United States</button>
+                </div>
+                <div class="radar-layout">
+                    <svg class="radar-chart" id="hofstede-radar" viewBox="0 0 760 600" role="group" aria-labelledby="radar-svg-title radar-svg-description">
+                        <title id="radar-svg-title">Canada and United States Hofstede radar chart</title>
+                        <desc id="radar-svg-description">An interactive six-axis hexagon with country scores from zero to one hundred. Use the labeled dimension controls to compare exact scores.</desc>
+                    </svg>
+                    <aside class="radar-insight" aria-live="polite" aria-atomic="true">
+                        <p class="radar-insight__eyebrow">Selected dimension</p>
+                        <h4 id="radar-insight-title">Power Distance</h4>
+                        <div class="radar-insight__scores">
+                            <span class="radar-insight__score">Canada<strong id="radar-score-canada">39</strong></span>
+                            <span class="radar-insight__score">United States<strong id="radar-score-us">40</strong></span>
+                        </div>
+                        <p class="radar-insight__text" id="radar-insight-text">The scores are nearly identical, indicating similarly low acceptance of rigid hierarchy in this model.</p>
+                    </aside>
+                </div>
+                <p class="radar-chart-section__source">
+                    Scores use the official country comparison values cited in the references (The Culture Factor Group Oy, n.d.).
+                </p>
+            </section>
+
+            <h3 class="dimension-breakdown-title">Detailed Score Breakdown</h3>
+            <div class="dimension-legend" aria-label="Chart legend">
+                <span><i aria-hidden="true"></i>Canada</span>
+                <span><i aria-hidden="true"></i>United States</span>
+            </div>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Power Distance</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 39%"></span></span><span class="dimension__score">39</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 40%"></span></span><span class="dimension__score">40</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>Nearly identical scores suggest similarly low acceptance of rigid hierarchy. Both profiles describe accessible managers and consultation; status is generally less important than useful expertise (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Individualism</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 72%"></span></span><span class="dimension__score">72</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 60%"></span></span><span class="dimension__score">60</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>Both are individualist on this model, with personal initiative and responsibility emphasized. Canada's score is higher in this dataset; this should not be read as a claim that every Canadian is more individualistic than every American (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Motivation towards Achievement and Success</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 52%"></span></span><span class="dimension__score">52</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 62%"></span></span><span class="dimension__score">62</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>The United States scores higher, indicating a stronger average emphasis on competition, visible achievement, and material rewards. Canada's score is closer to the middle, with a comparatively greater emphasis on quality of life and balance (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Uncertainty Avoidance</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 48%"></span></span><span class="dimension__score">48</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 46%"></span></span><span class="dimension__score">46</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>The scores are close and below the midpoint. Both profiles are relatively open to new ideas and tolerate some ambiguity; neither score means that organizations do not need plans, evidence, or compliance processes (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Long-Term Orientation</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 54%"></span></span><span class="dimension__score">54</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 50%"></span></span><span class="dimension__score">50</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>Both scores are near the midpoint, with Canada modestly higher. The model suggests a somewhat more pragmatic, future-oriented tendency in Canada; the United States shows a mixed profile rather than a strong preference (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <details class="dimension">
+                <summary class="dimension__summary">
+                    <span class="dimension__title">Indulgence</span>
+                    <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 68%"></span></span><span class="dimension__score">68</span></span>
+                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 68%"></span></span><span class="dimension__score">68</span></span>
+                </summary>
+                <div class="dimension__explanation"><p>The scores are identical in this model. Both societies are classified as relatively indulgent, associated with a stronger emphasis on leisure and enjoying life; this does not describe every person's priorities (The Culture Factor Group Oy, n.d.).</p></div>
+            </details>
+
+            <p class="note">
+                The clearest contrasts are Individualism and Achievement/Success; the other four scores are close or identical.
+                Treat the model as a discussion aid, not a prediction of how a person will behave.
+            </p>
+        </section>
+        </section>
+
+        <section class="page-panel" id="page-references" role="tabpanel" aria-labelledby="tab-references" tabindex="0" data-page-view hidden>
+        <section class="references" aria-labelledby="references-title">
+            <h2 id="references-title">APA References (7th Edition)</h2>
+            <ol>
+                <li id="ref-hofstede">Hofstede, G. (2011). Dimensionalizing cultures: The Hofstede model in context. <em>Online Readings in Psychology and Culture, 2</em>(1). <a href="https://doi.org/10.9707/2307-0919.1014" target="_blank" rel="noopener noreferrer">https://doi.org/10.9707/2307-0919.1014</a></li>
+                <li id="ref-culture-factor">The Culture Factor Group Oy. (n.d.). <em>Country comparison tool</em>. Retrieved November 27, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states" target="_blank" rel="noopener noreferrer">https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states</a></li>
+                <li id="ref-viu">Vancouver Island University. (n.d.). <em>Professional business etiquette</em>. <a href="https://services.viu.ca/career-studio/professional-business-etiquette" target="_blank" rel="noopener noreferrer">https://services.viu.ca/career-studio/professional-business-etiquette</a></li>
+            </ol>
+        </section>
+        </section>
+    </main>
+    <dialog class="country-dialog" id="country-dialog" aria-labelledby="country-dialog-title">
+        <button class="country-dialog__close" type="button" aria-label="Close country information">&times;</button>
+        <p class="eyebrow">Country profile</p>
+        <h2 id="country-dialog-title"></h2>
+        <p class="country-dialog__summary" id="country-dialog-summary"></p>
+        <dl class="country-dialog__facts">
+            <div>
+                <dt>Capital</dt>
+                <dd id="country-dialog-capital"></dd>
+            </div>
+            <div>
+                <dt>Region</dt>
+                <dd id="country-dialog-region"></dd>
+            </div>
+            <div>
+                <dt>Currency</dt>
+                <dd id="country-dialog-currency"></dd>
+            </div>
+            <div>
+                <dt>Languages</dt>
+                <dd id="country-dialog-languages"></dd>
+            </div>
+        </dl>
+        <h3>Business snapshot</h3>
+        <p class="country-dialog__business" id="country-dialog-business"></p>
+        <button class="country-dialog__dismiss" type="button">Close</button>
+    </dialog>
+    <script>
+        const countryCards = document.querySelectorAll(".country-card");
+        const countryDialog = document.querySelector("#country-dialog");
+        const countryDetails = {
+            canada: {
+                name: "Canada",
+                summary: "A federal parliamentary democracy and constitutional monarchy in North America.",
+                capital: "Ottawa",
+                region: "North America",
+                currency: "Canadian dollar (CAD)",
+                languages: "English and French are official languages.",
+                business: "Major sectors include services, energy, natural resources, manufacturing, and technology. Trade with the United States is especially significant."
+            },
+            "united-states": {
+                name: "United States",
+                summary: "A federal republic in North America with a large, diverse economy and global commercial reach.",
+                capital: "Washington, D.C.",
+                region: "North America",
+                currency: "United States dollar (USD)",
+                languages: "English is most widely used; Spanish is also widely spoken.",
+                business: "Major sectors include services, technology, finance, manufacturing, healthcare, and retail. Business practices vary widely across industries and states."
+            }
+        };
+        const countryDialogFields = {
+            title: document.querySelector("#country-dialog-title"),
+            summary: document.querySelector("#country-dialog-summary"),
+            capital: document.querySelector("#country-dialog-capital"),
+            region: document.querySelector("#country-dialog-region"),
+            currency: document.querySelector("#country-dialog-currency"),
+            languages: document.querySelector("#country-dialog-languages"),
+            business: document.querySelector("#country-dialog-business")
+        };
+
+        function openCountryDetails(card) {
+            const details = countryDetails[card.dataset.country];
+            if (!details) {
+                throw new Error(`Missing country details for "${card.dataset.country}".`);
+            }
+
+            countryDialogFields.title.textContent = details.name;
+            countryDialogFields.summary.textContent = details.summary;
+            countryDialogFields.capital.textContent = details.capital;
+            countryDialogFields.region.textContent = details.region;
+            countryDialogFields.currency.textContent = details.currency;
+            countryDialogFields.languages.textContent = details.languages;
+            countryDialogFields.business.textContent = details.business;
+            countryCards.forEach((countryCard) => countryCard.setAttribute("aria-expanded", String(countryCard === card)));
+            countryDialog.showModal();
+        }
+
+        countryCards.forEach((card) => {
+            card.addEventListener("click", () => openCountryDetails(card));
+            card.addEventListener("keydown", (event) => {
+                if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+                    event.preventDefault();
+                    openCountryDetails(card);
+                }
+            });
+        });
+
+        countryDialog.querySelector(".country-dialog__close").addEventListener("click", () => countryDialog.close());
+        countryDialog.querySelector(".country-dialog__dismiss").addEventListener("click", () => countryDialog.close());
+        countryDialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                countryDialog.close();
+            }
+        });
+        countryDialog.addEventListener("close", () => {
+            countryCards.forEach((card) => card.setAttribute("aria-expanded", "false"));
+        });
+        countryDialog.addEventListener("click", (event) => {
+            if (event.target === countryDialog) {
+                countryDialog.close();
+            }
+        });
+
+        const radarSvg = document.querySelector("#hofstede-radar");
+        const radarDimensions = [
+            {
+                name: "Power Distance",
+                canada: 39,
+                unitedStates: 40,
+                explanation: "The scores are nearly identical, indicating similarly low acceptance of rigid hierarchy in this model."
+            },
+            {
+                name: "Individualism",
+                canada: 72,
+                unitedStates: 60,
+                explanation: "Both countries are individualist on this model. Canada's score is higher; national averages do not predict individual behavior."
+            },
+            {
+                name: "Motivation towards Achievement and Success",
+                canada: 52,
+                unitedStates: 62,
+                explanation: "The United States scores higher, indicating a stronger average emphasis on competition and visible achievement."
+            },
+            {
+                name: "Uncertainty Avoidance",
+                canada: 48,
+                unitedStates: 46,
+                explanation: "The scores are close, indicating relatively similar comfort with ambiguity in this model."
+            },
+            {
+                name: "Long-Term Orientation",
+                canada: 54,
+                unitedStates: 50,
+                explanation: "Both scores are near the midpoint; Canada is modestly more pragmatic and future-oriented on this measure."
+            },
+            {
+                name: "Indulgence",
+                canada: 68,
+                unitedStates: 68,
+                explanation: "The scores are identical. In this model, higher indulgence is associated with greater emphasis on leisure and enjoying life."
+            }
+        ];
+        const radarNamespace = "http://www.w3.org/2000/svg";
+        const radarCenter = { x: 380, y: 300 };
+        const radarRadius = 190;
+        const radarLabelPositions = [
+            { x: 380, y: 52, anchor: "middle", lines: ["Power Distance"] },
+            { x: 575, y: 190, anchor: "start", lines: ["Individualism"] },
+            { x: 575, y: 420, anchor: "start", lines: ["Motivation towards", "Achievement &", "Success"] },
+            { x: 380, y: 548, anchor: "middle", lines: ["Uncertainty Avoidance"] },
+            { x: 185, y: 420, anchor: "end", lines: ["Long-Term Orientation"] },
+            { x: 185, y: 190, anchor: "end", lines: ["Indulgence"] }
+        ];
+
+        function createRadarElement(name, attributes) {
+            const element = document.createElementNS(radarNamespace, name);
+            Object.entries(attributes).forEach(([attribute, value]) => element.setAttribute(attribute, String(value)));
+            return element;
+        }
+
+        function getRadarPoint(score, index) {
+            const angle = (-90 + index * 60) * Math.PI / 180;
+            const distance = radarRadius * score / 100;
+            return {
+                x: radarCenter.x + Math.cos(angle) * distance,
+                y: radarCenter.y + Math.sin(angle) * distance
+            };
+        }
+
+        function formatRadarPoints(scoreFor) {
+            return radarDimensions.map((dimension, index) => {
+                const point = getRadarPoint(scoreFor(dimension), index);
+                return `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
+            }).join(" ");
+        }
+
+        const radarGrid = createRadarElement("g", { "aria-hidden": "true" });
+        for (let score = 20; score <= 100; score += 20) {
+            radarGrid.appendChild(createRadarElement("polygon", {
+                class: "radar-grid",
+                points: formatRadarPoints(() => score)
+            }));
+            const gridLabel = createRadarElement("text", {
+                class: "radar-grid-value",
+                x: radarCenter.x + 5,
+                y: radarCenter.y - radarRadius * score / 100 - 5
+            });
+            gridLabel.textContent = String(score);
+            radarGrid.appendChild(gridLabel);
+        }
+        for (let index = 0; index < radarDimensions.length; index += 1) {
+            const axisPoint = getRadarPoint(100, index);
+            radarGrid.appendChild(createRadarElement("line", {
+                class: "radar-axis",
+                x1: radarCenter.x,
+                y1: radarCenter.y,
+                x2: axisPoint.x,
+                y2: axisPoint.y
+            }));
+        }
+        radarSvg.appendChild(radarGrid);
+
+        const selectedRadarAxis = createRadarElement("line", {
+            class: "radar-selected-axis",
+            x1: radarCenter.x,
+            y1: radarCenter.y,
+            x2: radarCenter.x,
+            y2: radarCenter.y - radarRadius
+        });
+        radarSvg.appendChild(selectedRadarAxis);
+
+        const canadaShape = createRadarElement("polygon", {
+            class: "radar-series radar-series--canada",
+            "data-country": "canada",
+            points: formatRadarPoints((dimension) => dimension.canada)
+        });
+        const unitedStatesShape = createRadarElement("polygon", {
+            class: "radar-series radar-series--us",
+            "data-country": "united-states",
+            points: formatRadarPoints((dimension) => dimension.unitedStates)
+        });
+        radarSvg.appendChild(canadaShape);
+        radarSvg.appendChild(unitedStatesShape);
+
+        radarDimensions.forEach((dimension, index) => {
+            const canadaPoint = getRadarPoint(dimension.canada, index);
+            const unitedStatesPoint = getRadarPoint(dimension.unitedStates, index);
+            radarSvg.appendChild(createRadarElement("circle", {
+                class: "radar-marker radar-marker--canada",
+                "data-country": "canada",
+                cx: canadaPoint.x,
+                cy: canadaPoint.y,
+                r: 5,
+                "aria-hidden": "true"
+            }));
+            radarSvg.appendChild(createRadarElement("circle", {
+                class: "radar-marker radar-marker--us",
+                "data-country": "united-states",
+                cx: unitedStatesPoint.x,
+                cy: unitedStatesPoint.y,
+                r: 5,
+                "aria-hidden": "true"
+            }));
+        });
+
+        const radarInsightFields = {
+            title: document.querySelector("#radar-insight-title"),
+            canada: document.querySelector("#radar-score-canada"),
+            unitedStates: document.querySelector("#radar-score-us"),
+            explanation: document.querySelector("#radar-insight-text")
+        };
+        const radarLabelGroups = [];
+
+        function selectRadarDimension(index) {
+            const dimension = radarDimensions[index];
+            radarInsightFields.title.textContent = dimension.name;
+            radarInsightFields.canada.textContent = String(dimension.canada);
+            radarInsightFields.unitedStates.textContent = String(dimension.unitedStates);
+            radarInsightFields.explanation.textContent = dimension.explanation;
+            radarLabelGroups.forEach((group, groupIndex) => {
+                group.setAttribute("aria-pressed", String(groupIndex === index));
+            });
+            const point = getRadarPoint(100, index);
+            selectedRadarAxis.setAttribute("x2", String(point.x));
+            selectedRadarAxis.setAttribute("y2", String(point.y));
+        }
+
+        radarDimensions.forEach((dimension, index) => {
+            const labelPosition = radarLabelPositions[index];
+            const labelWidth = Math.max(...labelPosition.lines.map((line) => line.length * 7)) + 20;
+            const labelHeight = labelPosition.lines.length * 16 + 10;
+            const left = labelPosition.anchor === "middle"
+                ? labelPosition.x - labelWidth / 2
+                : labelPosition.anchor === "start"
+                    ? labelPosition.x - 8
+                    : labelPosition.x - labelWidth + 8;
+            const labelGroup = createRadarElement("g", {
+                class: "radar-label-button",
+                role: "button",
+                tabindex: "0",
+                "aria-pressed": String(index === 0),
+                "aria-label": `${dimension.name}. Canada ${dimension.canada}; United States ${dimension.unitedStates}. Select to show interpretation.`,
+                "data-dimension-index": index
+            });
+            labelGroup.appendChild(createRadarElement("rect", {
+                class: "radar-label-hitarea",
+                x: left,
+                y: labelPosition.y - labelHeight / 2,
+                width: labelWidth,
+                height: labelHeight,
+                rx: 8
+            }));
+            const labelText = createRadarElement("text", {
+                x: labelPosition.x,
+                y: labelPosition.y - (labelPosition.lines.length - 1) * 8 + 4,
+                "text-anchor": labelPosition.anchor
+            });
+            labelPosition.lines.forEach((line, lineIndex) => {
+                const textLine = createRadarElement("tspan", {
+                    x: labelPosition.x,
+                    dy: lineIndex === 0 ? 0 : 16
+                });
+                textLine.textContent = line;
+                labelText.appendChild(textLine);
+            });
+            labelGroup.appendChild(labelText);
+            labelGroup.addEventListener("mouseenter", () => selectRadarDimension(index));
+            labelGroup.addEventListener("focus", () => selectRadarDimension(index));
+            labelGroup.addEventListener("click", () => selectRadarDimension(index));
+            labelGroup.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectRadarDimension(index);
+                }
+            });
+            radarLabelGroups.push(labelGroup);
+            radarSvg.appendChild(labelGroup);
+        });
+
+        document.querySelectorAll(".radar-toggle").forEach((toggle) => {
+            toggle.addEventListener("click", () => {
+                const isVisible = toggle.getAttribute("aria-pressed") === "true";
+                const country = toggle.dataset.radarToggle;
+                toggle.setAttribute("aria-pressed", String(!isVisible));
+                radarSvg.querySelectorAll(`[data-country="${country}"]`).forEach((series) => {
+                    series.style.display = isVisible ? "none" : "";
+                });
+            });
+        });
+
+        const pageTabs = Array.from(document.querySelectorAll(".page-tab"));
+        const pagePanels = Array.from(document.querySelectorAll(".page-panel"));
+
+        function activatePage(panelId) {
+            const activePanel = pagePanels.find((panel) => panel.id === panelId);
+            if (!activePanel) {
+                throw new Error(`Missing page panel "${panelId}".`);
+            }
+
+            pagePanels.forEach((panel) => {
+                panel.hidden = panel !== activePanel;
+            });
+            pageTabs.forEach((tab) => {
+                const isActive = tab.getAttribute("aria-controls") === panelId;
+                tab.setAttribute("aria-selected", String(isActive));
+                tab.tabIndex = isActive ? 0 : -1;
+            });
+        }
+
+        function getPageFromHash() {
+            const route = window.location.hash.slice("#view=".length);
+            const panelId = window.location.hash.startsWith("#view=") ? route : "";
+            return pagePanels.some((panel) => panel.id === panelId) ? panelId : pagePanels[0].id;
+        }
+
+        const landingScreen = document.querySelector("#landing-screen");
+        const mainSite = document.querySelector("#main-site");
+        const enterHomepageButton = document.querySelector("#enter-homepage");
+
+        function synchronizeScreenWithRoute() {
+            const route = window.location.hash;
+            const showMainSite = route === "#home" || route.startsWith("#view=");
+            landingScreen.hidden = showMainSite;
+            mainSite.hidden = !showMainSite;
+            activatePage(getPageFromHash());
+        }
+
+        enterHomepageButton.addEventListener("click", () => {
+            if (window.location.hash !== "#home") {
+                window.history.pushState({ screen: "home" }, "", "#home");
+            }
+            synchronizeScreenWithRoute();
+            pageTabs[0].focus();
+        });
+
+        pageTabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => {
+                const panelId = tab.getAttribute("aria-controls");
+                if (!panelId) {
+                    throw new Error("A page tab is missing its controlled panel.");
+                }
+
+                activatePage(panelId);
+                const route = `#view=${panelId}`;
+                if (window.location.hash !== route) {
+                    window.history.pushState({ page: panelId }, "", route);
+                }
+            });
+
+            tab.addEventListener("keydown", (event) => {
+                let nextIndex = index;
+                if (event.key === "ArrowRight") {
+                    nextIndex = (index + 1) % pageTabs.length;
+                } else if (event.key === "ArrowLeft") {
+                    nextIndex = (index - 1 + pageTabs.length) % pageTabs.length;
+                } else if (event.key === "Home") {
+                    nextIndex = 0;
+                } else if (event.key === "End") {
+                    nextIndex = pageTabs.length - 1;
+                } else {
+                    return;
+                }
+
+                event.preventDefault();
+                pageTabs[nextIndex].focus();
+                pageTabs[nextIndex].click();
+            });
+        });
+
+        window.addEventListener("popstate", synchronizeScreenWithRoute);
+        synchronizeScreenWithRoute();
+
+        const titleArt = document.querySelector("#title-art");
+        titleArt.addEventListener("click", () => {
+            const isActive = titleArt.classList.toggle("is-active");
+            titleArt.setAttribute("aria-pressed", String(isActive));
+        });
+    </script>
+    </div>
+</body>
+</html>
