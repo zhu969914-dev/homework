@@ -41,6 +41,17 @@
             pointer-events: none;
         }
 
+        .ambient-video {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.14;
+            filter: saturate(0.58) contrast(1.05);
+        }
+
         .ambient-background::before,
         .ambient-background::after {
             position: absolute;
@@ -389,6 +400,7 @@
         @media (prefers-reduced-motion: reduce) {
             .ambient-background::before,
             .ambient-background::after,
+            .ambient-video,
             .starfield,
             .shooting-star,
             .business-globe,
@@ -591,6 +603,20 @@
             font-size: 0.82rem;
         }
 
+        .landing-media-credit {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            margin: 10px 0 0;
+            color: rgba(196, 210, 229, 0.76);
+            font-size: 0.72rem;
+        }
+
+        .landing-media-credit a {
+            color: #b8dcff;
+            text-underline-offset: 3px;
+        }
+
         .landing-visual {
             position: relative;
             display: grid;
@@ -646,6 +672,8 @@
             justify-items: center;
             border: 1px solid rgba(201, 225, 251, 0.65);
             border-radius: 50%;
+            overflow: hidden;
+            isolation: isolate;
             background:
                 radial-gradient(circle at 34% 27%, rgba(107, 177, 229, 0.34), transparent 34%),
                 radial-gradient(circle at 50% 52%, rgba(12, 31, 57, 0.95), rgba(3, 8, 19, 0.94) 70%);
@@ -653,16 +681,38 @@
             text-align: center;
         }
 
+        .landing-orbit__photo {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            opacity: 0.48;
+        }
+
         .landing-orbit__core::before {
             position: absolute;
+            z-index: 3;
             inset: 12px;
             border: 1px solid rgba(227, 193, 110, 0.28);
             border-radius: 50%;
             content: "";
         }
 
+        .landing-orbit__core::after {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 42%, rgba(3, 8, 19, 0.42), rgba(3, 8, 19, 0.82) 82%);
+            content: "";
+        }
+
         .landing-orbit__eyebrow {
             position: relative;
+            z-index: 2;
             margin: 0 0 12px;
             color: #9dcaf3;
             font-size: 0.67rem;
@@ -672,6 +722,7 @@
 
         .landing-orbit__title {
             position: relative;
+            z-index: 2;
             margin: 0;
             color: #fff3d3;
             font-size: clamp(1.25rem, 2.2vw, 1.8rem);
@@ -683,6 +734,7 @@
 
         .landing-orbit__caption {
             position: relative;
+            z-index: 2;
             margin: 10px 0 0;
             color: #c4d2e5;
             font-size: 0.8rem;
@@ -734,6 +786,178 @@
             color: #f1d78f;
             font-size: 0.68rem;
             letter-spacing: 0.12em;
+        }
+
+        .learning-flow {
+            padding: 22px;
+            border: 1px solid rgba(164, 193, 226, 0.22);
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(6, 14, 29, 0.9), rgba(7, 16, 33, 0.72));
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24), inset 0 0 34px rgba(114, 186, 255, 0.035);
+            backdrop-filter: blur(12px);
+        }
+
+        .learning-flow__eyebrow {
+            margin: 0 0 8px;
+            color: #e8c66c;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .learning-flow__title {
+            margin: 0;
+            color: #f4f7fc;
+            font-size: clamp(1.35rem, 2vw, 1.8rem);
+        }
+
+        .learning-flow__caption {
+            margin: 8px 0 16px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .learning-flow__steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .learning-step {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            padding: 17px;
+            border: 1px solid rgba(164, 193, 226, 0.18);
+            border-radius: 16px;
+            background: rgba(3, 10, 23, 0.64);
+        }
+
+        .learning-step__index {
+            color: #e8c66c;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .learning-step h3 {
+            margin: 8px 0;
+            color: #f3f6fb;
+            font-size: 1.04rem;
+        }
+
+        .learning-step p {
+            flex: 1;
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        .learning-step__button,
+        .reflection-panel__submit {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            padding: 9px 12px;
+            border: 1px solid rgba(227, 193, 110, 0.46);
+            border-radius: 11px;
+            background: rgba(227, 193, 110, 0.08);
+            color: #f3dfa7;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.83rem;
+            font-weight: 700;
+            text-align: left;
+            transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+        }
+
+        .learning-step__button:hover,
+        .reflection-panel__submit:hover {
+            border-color: rgba(255, 232, 172, 0.8);
+            background: rgba(227, 193, 110, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .learning-step__button:focus-visible,
+        .reflection-panel__submit:focus-visible,
+        .reflection-panel textarea:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .reflection-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 16px;
+            border: 1px solid rgba(114, 186, 255, 0.25);
+            border-radius: 15px;
+            background: rgba(4, 12, 26, 0.76);
+        }
+
+        .reflection-panel[hidden] {
+            display: none;
+        }
+
+        .reflection-panel label {
+            grid-column: 1 / -1;
+            color: #edf4ff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .reflection-panel textarea {
+            min-height: 96px;
+            resize: vertical;
+            padding: 11px 12px;
+            border: 1px solid rgba(164, 193, 226, 0.28);
+            border-radius: 10px;
+            background: rgba(2, 8, 18, 0.8);
+            color: var(--ink);
+            font: inherit;
+            line-height: 1.5;
+        }
+
+        .reflection-panel textarea::placeholder {
+            color: rgba(196, 210, 229, 0.62);
+        }
+
+        .reflection-panel__submit {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .reflection-panel__message,
+        .reflection-panel__preview {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: #b8dcff;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .learning-step__button,
+            .reflection-panel__submit {
+                transition: none;
+            }
+
+            .learning-step__button:hover,
+            .reflection-panel__submit:hover {
+                transform: none;
+            }
         }
 
         @keyframes landing-rise {
@@ -1534,6 +1758,11 @@
                 text-align: center;
             }
 
+            .landing-media-credit {
+                justify-content: center;
+                text-align: center;
+            }
+
             .landing-kicker {
                 justify-content: center;
                 font-size: 0.67rem;
@@ -1601,6 +1830,26 @@
                 bottom: 12%;
             }
 
+            .learning-flow {
+                padding: 17px;
+            }
+
+            .learning-flow__steps {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-step {
+                padding: 16px;
+            }
+
+            .reflection-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .reflection-panel__submit {
+                justify-content: center;
+            }
+
             .comparison {
                 grid-template-columns: 1fr;
             }
@@ -1649,6 +1898,9 @@
 </head>
 <body>
     <div class="ambient-background" aria-hidden="true">
+        <video class="ambient-video" id="ambient-video" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/7692854/pexels-photo-7692854.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+            <source src="https://videos.pexels.com/video-files/7692854/7692854-hd_1280_720_25fps.mp4" type="video/mp4">
+        </video>
         <div class="business-globe">
             <div class="business-globe__sphere">
                 <div class="business-globe__grid">
@@ -1700,11 +1952,16 @@
                     <span class="landing-enter__arrow" aria-hidden="true">→</span>
                 </button>
                 <p class="landing-note">An interactive comparison of Canada and the United States</p>
+                <p class="landing-media-credit">
+                    <span>Opening photo: <a href="https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/" target="_blank" rel="noopener noreferrer">Misbaa eri / Pexels</a></span>
+                    <span>Background video: <a href="https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/" target="_blank" rel="noopener noreferrer">Yan Krukau / Pexels</a></span>
+                </p>
             </div>
             <div class="landing-visual" aria-hidden="true">
                 <span class="landing-orbit"></span>
                 <span class="landing-orbit landing-orbit--tilted"></span>
                 <div class="landing-orbit__core">
+                    <img class="landing-orbit__photo" src="https://images.pexels.com/photos/31739411/pexels-photo-31739411.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="" decoding="async">
                     <p class="landing-orbit__eyebrow">CROSS-BORDER PERSPECTIVES</p>
                     <p class="landing-orbit__title">CANADA<br>&amp;<br>UNITED STATES</p>
                     <p class="landing-orbit__caption">Culture • Commerce • Connection</p>
@@ -1713,6 +1970,38 @@
                 <span class="landing-country landing-country--united-states"><span class="landing-country__code">02</span> United States</span>
             </div>
         </div>
+        <section class="learning-flow" aria-labelledby="learning-flow-title">
+            <p class="learning-flow__eyebrow">Seesaw-inspired • Original learning path</p>
+            <h2 class="learning-flow__title" id="learning-flow-title">Explore → Compare → Reflect</h2>
+            <p class="learning-flow__caption">Move through three short activities to connect country profiles, cultural data, and practical business choices.</p>
+            <div class="learning-flow__steps">
+                <article class="learning-step">
+                    <span class="learning-step__index">01 • Explore</span>
+                    <h3>Explore the countries</h3>
+                    <p>Review both country profiles, then open a country for its basic facts and business context.</p>
+                    <button class="learning-step__button" type="button" data-learning-page="page-basic-info">Open country profiles <span aria-hidden="true">→</span></button>
+                </article>
+                <article class="learning-step">
+                    <span class="learning-step__index">02 • Compare</span>
+                    <h3>Compare cultural dimensions</h3>
+                    <p>Use the interactive six-dimension radar to see where Canada and the United States differ or align.</p>
+                    <button class="learning-step__button" type="button" data-learning-page="page-hofstede">Open the six dimensions <span aria-hidden="true">→</span></button>
+                </article>
+                <article class="learning-step">
+                    <span class="learning-step__index">03 • Reflect</span>
+                    <h3>Apply what you learned</h3>
+                    <p>Turn one comparison into a practical adjustment for a real cross-border meeting.</p>
+                    <button class="learning-step__button" id="reflection-toggle" type="button" aria-expanded="false" aria-controls="reflection-panel">Open reflection prompt <span aria-hidden="true">→</span></button>
+                </article>
+            </div>
+            <form class="reflection-panel" id="reflection-panel" hidden>
+                <label for="reflection-answer">If your next meeting were with a cross-border partner, what is one communication or decision-making habit you would adapt, and why?</label>
+                <textarea id="reflection-answer" name="reflection-answer" maxlength="600" required placeholder="Write a short response..."></textarea>
+                <button class="reflection-panel__submit" type="submit">Complete reflection</button>
+                <p class="reflection-panel__message" id="reflection-feedback" role="status" aria-live="polite"></p>
+                <p class="reflection-panel__preview" id="reflection-preview" hidden></p>
+            </form>
+        </section>
     </section>
     <div class="main-site" id="main-site" hidden>
     <main>
@@ -1988,6 +2277,8 @@
                 <li id="ref-hofstede">Hofstede, G. (2011). Dimensionalizing cultures: The Hofstede model in context. <em>Online Readings in Psychology and Culture, 2</em>(1). <a href="https://doi.org/10.9707/2307-0919.1014" target="_blank" rel="noopener noreferrer">https://doi.org/10.9707/2307-0919.1014</a></li>
                 <li id="ref-culture-factor">The Culture Factor Group Oy. (n.d.). <em>Country comparison tool</em>. Retrieved November 27, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states" target="_blank" rel="noopener noreferrer">https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states</a></li>
                 <li id="ref-viu">Vancouver Island University. (n.d.). <em>Professional business etiquette</em>. <a href="https://services.viu.ca/career-studio/professional-business-etiquette" target="_blank" rel="noopener noreferrer">https://services.viu.ca/career-studio/professional-business-etiquette</a></li>
+                <li id="ref-pexels-photo">Misbaa eri. (2025, April 22). <em>Business meeting in modern conference room</em> [Photograph]. Pexels. <a href="https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/</a></li>
+                <li id="ref-pexels-video">Krukau, Y. (2021, April 28). <em>A group of people in a meeting</em> [Video]. Pexels. <a href="https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/</a></li>
             </ol>
         </section>
         </section>
@@ -2368,6 +2659,52 @@
             pageTabs[0].focus();
         });
 
+        document.querySelectorAll("[data-learning-page]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const panelId = button.dataset.learningPage;
+                const targetTab = pageTabs.find((tab) => tab.getAttribute("aria-controls") === panelId);
+                if (!panelId || !targetTab) {
+                    throw new Error(`Missing page tab for learning step "${panelId}".`);
+                }
+
+                const route = `#view=${panelId}`;
+                if (window.location.hash !== route) {
+                    window.history.pushState({ page: panelId }, "", route);
+                }
+                synchronizeScreenWithRoute();
+                targetTab.focus();
+            });
+        });
+
+        const reflectionToggle = document.querySelector("#reflection-toggle");
+        const reflectionPanel = document.querySelector("#reflection-panel");
+        const reflectionAnswer = document.querySelector("#reflection-answer");
+        const reflectionFeedback = document.querySelector("#reflection-feedback");
+        const reflectionPreview = document.querySelector("#reflection-preview");
+
+        reflectionToggle.addEventListener("click", () => {
+            const isExpanded = reflectionToggle.getAttribute("aria-expanded") === "true";
+            reflectionToggle.setAttribute("aria-expanded", String(!isExpanded));
+            reflectionPanel.hidden = isExpanded;
+            if (!isExpanded) {
+                reflectionAnswer.focus();
+            }
+        });
+
+        reflectionPanel.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const response = reflectionAnswer.value.trim();
+            if (!response) {
+                reflectionFeedback.textContent = "Please write a short reflection before submitting.";
+                reflectionAnswer.focus();
+                return;
+            }
+
+            reflectionPreview.textContent = response;
+            reflectionPreview.hidden = false;
+            reflectionFeedback.textContent = "Your response is shown below and is not sent to a server.";
+        });
+
         pageTabs.forEach((tab, index) => {
             tab.addEventListener("click", () => {
                 const panelId = tab.getAttribute("aria-controls");
@@ -2404,6 +2741,29 @@
 
         window.addEventListener("popstate", synchronizeScreenWithRoute);
         synchronizeScreenWithRoute();
+
+        const ambientVideo = document.querySelector("#ambient-video");
+        const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function synchronizeAmbientVideo() {
+            if (reducedMotionPreference.matches || document.hidden) {
+                ambientVideo.pause();
+                return;
+            }
+
+            const playRequest = ambientVideo.play();
+            if (playRequest) {
+                playRequest.catch((error) => {
+                    if (error.name !== "AbortError") {
+                        console.warn("The ambient video could not autoplay; its still poster remains visible.", error);
+                    }
+                });
+            }
+        }
+
+        synchronizeAmbientVideo();
+        reducedMotionPreference.addEventListener("change", synchronizeAmbientVideo);
+        document.addEventListener("visibilitychange", synchronizeAmbientVideo);
 
         const titleArt = document.querySelector("#title-art");
         titleArt.addEventListener("click", () => {
