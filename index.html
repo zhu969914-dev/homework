@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#030711">
-    <title>Canada &amp; United States | Business Culture</title>
+    <meta name="theme-color" content="#fffdf8">
+    <title>Canada &amp; Japan | Business Culture</title>
     <style>
         :root {
             color-scheme: dark;
-            --navy: #eff7ff;
-            --blue: #72baff;
-            --blue-light: rgba(13, 27, 47, 0.94);
-            --ink: #edf4ff;
-            --muted: #c4d2e5;
+            --navy: #f7fbff;
+            --blue: #82c7ff;
+            --blue-light: rgba(21, 53, 88, 0.94);
+            --ink: #f7fbff;
+            --muted: #d0dced;
             --white: #ffffff;
-            --red: #c83e4d;
+            --red: #d96570;
         }
 
         * {
@@ -27,7 +27,7 @@
             min-height: 100vh;
             margin: 0;
             padding: 64px 24px;
-            background: linear-gradient(145deg, #030711, #070d1c 55%, #03050d);
+            background: linear-gradient(145deg, #102238, #17314f 55%, #0b1728);
             color: var(--ink);
             font-family: Arial, Helvetica, sans-serif;
         }
@@ -37,7 +37,7 @@
             z-index: -1;
             inset: 0;
             overflow: hidden;
-            background-color: #030711;
+            background-color: #102238;
             pointer-events: none;
         }
 
@@ -48,8 +48,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.18;
-            filter: saturate(0.58) contrast(1.05);
+            opacity: 0.12;
+            filter: saturate(0.72) contrast(1.05) brightness(1.12);
         }
 
         main {
@@ -740,8 +740,8 @@
             background-image: url("./canada.jpg");
         }
 
-        .country-card--united-states {
-            background-image: url("./united-states.jpg");
+        .country-card--japan {
+            background-image: url("./images/japan.jpg");
         }
 
         .country-card:hover {
@@ -1135,7 +1135,7 @@
             content: "";
         }
 
-        .radar-toggle[data-radar-toggle="united-states"]::before {
+        .radar-toggle[data-radar-toggle="japan"]::before {
             background: #f1c96e;
         }
 
@@ -1196,7 +1196,7 @@
             stroke: #64c8ff;
         }
 
-        .radar-series--us {
+        .radar-series--japan {
             fill: rgba(241, 201, 110, 0.16);
             stroke: #f1c96e;
         }
@@ -1210,7 +1210,7 @@
             fill: #64c8ff;
         }
 
-        .radar-marker--us {
+        .radar-marker--japan {
             fill: #f1c96e;
         }
 
@@ -1342,7 +1342,7 @@
             background: linear-gradient(90deg, #258ec7, #64c8ff);
         }
 
-        .dimension__bar--us {
+        .dimension__bar--japan {
             background: linear-gradient(90deg, #b27b24, #f1c96e);
         }
 
@@ -1393,6 +1393,575 @@
         .references a {
             color: #9bd5ff;
             text-underline-offset: 3px;
+        }
+
+        /* Brighter, executive-style visual system */
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        }
+
+        header {
+            background: radial-gradient(ellipse at center, rgba(31, 70, 109, 0.68) 0%, rgba(16, 34, 56, 0.42) 52%, transparent 78%);
+        }
+
+        .eyebrow,
+        .landing-kicker,
+        .learning-flow__eyebrow,
+        .landing-visual__eyebrow {
+            color: #b5dcff;
+        }
+
+        .landing-visual,
+        .learning-flow,
+        .content-section,
+        .page-nav,
+        .country-dialog {
+            border-color: rgba(177, 211, 244, 0.34);
+            box-shadow: 0 20px 56px rgba(3, 12, 28, 0.38), 0 0 24px rgba(100, 173, 232, 0.08);
+        }
+
+        .landing-visual {
+            background: rgba(23, 49, 79, 0.82);
+        }
+
+        .landing-visual::after {
+            background: linear-gradient(180deg, rgba(9, 26, 48, 0.02) 8%, rgba(9, 26, 48, 0.28) 42%, rgba(9, 26, 48, 0.88) 100%);
+        }
+
+        .learning-flow,
+        .content-section,
+        .page-nav {
+            background: linear-gradient(135deg, rgba(20, 49, 80, 0.96), rgba(24, 58, 92, 0.88));
+        }
+
+        .learning-step,
+        .protocol,
+        .dimension,
+        .protocol__country,
+        .country-dialog__facts div {
+            background: rgba(232, 242, 252, 0.07);
+            border-color: rgba(177, 211, 244, 0.26);
+        }
+
+        .page-tab[aria-selected="true"] {
+            background: linear-gradient(135deg, rgba(123, 194, 255, 0.24), rgba(232, 198, 108, 0.16));
+            border-color: rgba(184, 220, 252, 0.72);
+            color: #ffffff;
+        }
+
+        .country-card {
+            border-radius: 18px;
+            border-top-width: 5px;
+            box-shadow: 0 16px 36px rgba(3, 12, 28, 0.38);
+            background-color: #17314f;
+            background-blend-mode: multiply;
+        }
+
+        .country-card__content {
+            padding: 4px 10px 8px;
+            background: linear-gradient(90deg, rgba(4, 18, 35, 0.82), rgba(4, 18, 35, 0.38));
+        }
+
+        .country-card:hover {
+            box-shadow: 0 20px 44px rgba(3, 12, 28, 0.48), 0 0 18px rgba(116, 188, 248, 0.12);
+        }
+
+        .note {
+            border-left-color: #82c7ff;
+            background: linear-gradient(90deg, rgba(31, 78, 122, 0.92), rgba(23, 55, 87, 0.82));
+        }
+
+        .references {
+            border: 1px solid rgba(177, 211, 244, 0.26);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(20, 49, 80, 0.96), rgba(24, 58, 92, 0.88));
+        }
+
+        :root {
+            color-scheme: light;
+            --navy: #18304a;
+            --blue: #a97924;
+            --blue-light: #fbf5e9;
+            --ink: #26384b;
+            --muted: #526579;
+            --white: #ffffff;
+            --red: #b94d58;
+        }
+
+        body {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .ambient-background {
+            z-index: 0;
+            background-color: transparent;
+        }
+
+        .ambient-video {
+            opacity: 0.52;
+            filter: saturate(0.68) brightness(0.88);
+        }
+
+        header {
+            background: radial-gradient(ellipse at center, rgba(255, 253, 248, 0.3) 0%, rgba(251, 247, 237, 0.12) 54%, transparent 80%);
+        }
+
+        .title-art {
+            border-color: #d3b36b;
+            background: linear-gradient(105deg, #76581d 4%, #c39a47 24%, #805f21 48%, #d0ad5d 72%, #76581d 96%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-size: 250% 100%;
+            background-position: 0 50%;
+            box-shadow: 0 8px 26px rgba(139, 103, 35, 0.12), inset 0 0 16px rgba(255, 255, 255, 0.3);
+            -webkit-text-stroke-color: rgba(120, 87, 30, 0.24);
+            -webkit-text-fill-color: transparent;
+            filter: none;
+        }
+
+        .title-art::after {
+            background: linear-gradient(90deg, transparent, #b18a3d, #e0c77e, #b18a3d, transparent);
+        }
+
+        .intro,
+        .landing-description,
+        .learning-flow__caption,
+        .content-section__intro,
+        .protocol__country p,
+        .protocol__takeaway,
+        .dimension__explanation,
+        .dimension__bar-row,
+        .dimension-legend,
+        .radar-chart-section__intro,
+        .radar-chart-section__source,
+        .references,
+        .landing-note,
+        .landing-media-credit {
+            color: var(--muted);
+        }
+
+        .landing-kicker,
+        .eyebrow,
+        .learning-flow__eyebrow,
+        .landing-visual__eyebrow {
+            color: #89651f;
+        }
+
+        .landing-title {
+            color: #26384b;
+        }
+
+        .landing-title__gold {
+            background: linear-gradient(100deg, #76581d 2%, #bd923d 35%, #8a6726 65%, #d0ad5d 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: none;
+        }
+
+        .landing-subtitle {
+            color: #344a60;
+        }
+
+        .landing-highlight {
+            border-color: #e4d7b8;
+            background: rgba(255, 253, 248, 0.72);
+            color: #46596c;
+            box-shadow: 0 3px 12px rgba(91, 71, 34, 0.05);
+        }
+
+        .landing-enter {
+            border-color: #c6a252;
+            background: linear-gradient(110deg, #dfc77f 0%, #c39a47 48%, #e8d596 100%);
+            color: #332713;
+            box-shadow: 0 8px 24px rgba(139, 103, 35, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .landing-media-credit a,
+        .references a {
+            color: #76581d;
+        }
+
+        .landing-visual,
+        .learning-flow,
+        .content-section,
+        .page-nav,
+        .country-dialog,
+        .references {
+            border-color: #e4d8bd;
+            box-shadow: 0 14px 36px rgba(83, 68, 38, 0.1);
+        }
+
+        .learning-flow,
+        .content-section,
+        .page-nav,
+        .references {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(252, 250, 245, 0.36));
+            backdrop-filter: blur(2px);
+        }
+
+        .learning-flow__title,
+        .learning-step h3,
+        .content-section__heading,
+        .protocol > summary,
+        .dimension > summary,
+        .radar-chart-section h3,
+        .dimension-breakdown-title,
+        .references h2 {
+            color: #21364b;
+        }
+
+        .learning-step,
+        .protocol,
+        .dimension,
+        .protocol__country,
+        .country-dialog__facts div {
+            border-color: #e8dfce;
+            background: rgba(255, 254, 250, 0.56);
+        }
+
+        .learning-step__index,
+        .protocol__index,
+        .protocol__country h3,
+        .protocol__takeaway strong {
+            color: #987326;
+        }
+
+        .learning-step__button,
+        .reflection-panel__submit {
+            border-color: #d9c48e;
+            background: #fbf5e8;
+            color: #684f1e;
+        }
+
+        .learning-step__button:hover,
+        .reflection-panel__submit:hover {
+            border-color: #b89140;
+            background: #f4e8c9;
+        }
+
+        .reflection-panel {
+            border-color: #e3d6b7;
+            background: rgba(255, 253, 248, 0.78);
+        }
+
+        .reflection-panel label {
+            color: #26384b;
+        }
+
+        .reflection-panel textarea {
+            border-color: #d8d0c0;
+            background: rgba(255, 255, 255, 0.82);
+            color: #26384b;
+        }
+
+        .reflection-panel textarea::placeholder {
+            color: #8190a0;
+        }
+
+        .reflection-panel__message,
+        .reflection-panel__preview {
+            color: #526579;
+        }
+
+        .page-tab {
+            color: #526579;
+        }
+
+        .page-tab:hover {
+            border-color: #d9c48e;
+            color: #493817;
+        }
+
+        .page-tab[aria-selected="true"] {
+            border-color: #c3a04e;
+            background: linear-gradient(135deg, #f8efd9, #fffaf0);
+            color: #60491c;
+            box-shadow: inset 0 0 14px rgba(195, 160, 78, 0.08);
+        }
+
+        .country-dialog {
+            border-color: #d6bd7e;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(251, 247, 237, 0.96));
+            color: #26384b;
+        }
+
+        .country-dialog h2,
+        .country-dialog__facts dd {
+            color: #21364b;
+        }
+
+        .country-dialog__summary,
+        .country-dialog__business {
+            color: #526579;
+        }
+
+        .country-dialog__facts dt,
+        .country-dialog h3 {
+            color: #89651f;
+        }
+
+        .country-dialog__close,
+        .country-dialog__dismiss {
+            border-color: #d6bd7e;
+            background: #fbf5e8;
+            color: #5e481c;
+        }
+
+        .note {
+            border-left-color: #bd963e;
+            background: linear-gradient(90deg, rgba(251, 244, 227, 0.62), rgba(255, 253, 248, 0.5));
+            color: #43566a;
+        }
+
+        .content-section {
+            border-color: #e5dbc6;
+        }
+
+        .protocol > summary::after,
+        .dimension > summary::after {
+            color: #987326;
+        }
+
+        .protocol__takeaway {
+            border-color: #e8ddc6;
+            background: rgba(251, 247, 237, 0.58);
+        }
+
+        .radar-chart-section {
+            border-color: #e6dcc8;
+            background: radial-gradient(ellipse at 18% 0%, rgba(220, 197, 140, 0.16), transparent 54%), rgba(255, 254, 250, 0.62);
+        }
+
+        .radar-toggle {
+            border-color: #e1d7c3;
+            background: rgba(255, 253, 248, 0.76);
+            color: #526579;
+        }
+
+        .radar-grid {
+            stroke: rgba(90, 109, 128, 0.26);
+        }
+
+        .radar-axis {
+            stroke: rgba(90, 109, 128, 0.3);
+        }
+
+        .radar-selected-axis {
+            stroke: rgba(165, 126, 40, 0.75);
+        }
+
+        .radar-grid-value {
+            fill: #657789;
+        }
+
+        .radar-label-hitarea {
+            fill: rgba(255, 253, 248, 0.72);
+            stroke: #ded3bd;
+        }
+
+        .radar-label-button text {
+            fill: #354b61;
+        }
+
+        .radar-label-button[aria-pressed="true"] .radar-label-hitarea,
+        .radar-label-button:hover .radar-label-hitarea,
+        .radar-label-button:focus-visible .radar-label-hitarea {
+            fill: #f7efd9;
+            stroke: #b58b35;
+        }
+
+        .radar-insight {
+            border-color: #dfd1af;
+            background: rgba(251, 247, 237, 0.64);
+        }
+
+        .radar-insight__eyebrow {
+            color: #89651f;
+        }
+
+        .radar-insight h4 {
+            color: #26384b;
+        }
+
+        .radar-insight__score {
+            border-color: #e2d9c8;
+            color: #526579;
+        }
+
+        .radar-insight__score strong,
+        .dimension__score {
+            color: #26384b;
+        }
+
+        .radar-insight__text {
+            color: #526579;
+        }
+
+        .dimension__track {
+            background: #eee8dc;
+        }
+
+        .dimension__explanation {
+            color: #526579;
+        }
+
+        body {
+            background: transparent;
+        }
+
+        .ambient-video {
+            opacity: 1;
+            filter: saturate(0.58) brightness(0.86);
+        }
+
+        header,
+        .landing-highlight,
+        .learning-flow,
+        .learning-step,
+        .page-nav,
+        .page-tab[aria-selected="true"],
+        .content-section,
+        .note,
+        .protocol,
+        .protocol__country,
+        .protocol__takeaway,
+        .dimension,
+        .radar-chart-section,
+        .radar-toggle,
+        .radar-label-hitarea,
+        .radar-insight,
+        .references,
+        .country-dialog,
+        .country-dialog__facts div,
+        .reflection-panel,
+        .reflection-panel textarea,
+        .landing-enter,
+        .learning-step__button,
+        .reflection-panel__submit,
+        .country-dialog__close,
+        .country-dialog__dismiss {
+            background: transparent;
+            backdrop-filter: none;
+            box-shadow: none;
+        }
+
+        .landing-visual {
+            background: transparent;
+        }
+
+        .landing-visual::after {
+            background: none;
+        }
+
+        .landing-visual__content,
+        .landing-visual__country {
+            background: transparent;
+        }
+
+        .country-dialog::backdrop {
+            background: transparent;
+            backdrop-filter: none;
+        }
+
+        .country-card {
+            background-color: transparent;
+            background-blend-mode: normal;
+        }
+
+        .country-card__content {
+            background: transparent;
+        }
+
+        .dimension__track {
+            background: transparent;
+            outline: 1px solid rgba(152, 115, 38, 0.45);
+        }
+
+        .radar-label-hitarea,
+        .radar-label-button[aria-pressed="true"] .radar-label-hitarea,
+        .radar-label-button:hover .radar-label-hitarea,
+        .radar-label-button:focus-visible .radar-label-hitarea {
+            fill: transparent;
+        }
+
+        :root {
+            --ink: #163f69;
+            --muted: #174b78;
+        }
+
+        .intro,
+        .landing-description,
+        .landing-subtitle,
+        .learning-flow__caption,
+        .learning-step p,
+        .content-section__intro,
+        .protocol__country p,
+        .protocol__takeaway,
+        .dimension__explanation,
+        .dimension__bar-row,
+        .dimension-legend,
+        .radar-chart-section__intro,
+        .radar-chart-section__source,
+        .radar-insight__text,
+        .references,
+        .landing-note,
+        .landing-media-credit,
+        .page-tab,
+        .radar-toggle,
+        .country-dialog__summary,
+        .country-dialog__business,
+        .country-dialog__facts dd,
+        .note {
+            color: #174b78;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 7px rgba(255, 255, 255, 0.82);
+        }
+
+        .learning-flow__title,
+        .learning-step h3,
+        .content-section__heading,
+        .protocol > summary,
+        .dimension > summary,
+        .radar-chart-section h3,
+        .dimension-breakdown-title,
+        .references h2,
+        .country-dialog h2,
+        .country-dialog__facts dd,
+        .country-dialog h3 {
+            color: #153f68;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 7px rgba(255, 255, 255, 0.82);
+        }
+
+        .radar-label-button text {
+            fill: #174b78;
+            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.95));
+        }
+
+        .learning-flow,
+        .content-section,
+        .page-nav,
+        .references {
+            background: rgba(255, 255, 255, 0.56);
+        }
+
+        .learning-step,
+        .protocol,
+        .dimension,
+        .protocol__country,
+        .radar-chart-section,
+        .radar-insight,
+        .reflection-panel,
+        .note {
+            background: rgba(255, 255, 255, 0.48);
+        }
+
+        .page-tab[aria-selected="true"],
+        .learning-step__button,
+        .reflection-panel__submit,
+        .radar-toggle,
+        .country-dialog__close,
+        .country-dialog__dismiss {
+            background: rgba(255, 255, 255, 0.64);
         }
 
         @media (max-width: 760px) {
@@ -1553,10 +2122,10 @@
                     <span>Business</span>
                     <span class="landing-title__gold">Without Borders</span>
                 </h1>
-                <p class="landing-subtitle">Canada &amp; the United States</p>
+                <p class="landing-subtitle">Canada &amp; Japan</p>
                 <p class="landing-description">
                     Explore how business etiquette, communication, and cultural values shape
-                    collaboration across North America.
+                    collaboration across North America and East Asia.
                 </p>
                 <div class="landing-highlights" aria-label="What you can explore">
                     <span class="landing-highlight">5 Business Protocols</span>
@@ -1567,7 +2136,7 @@
                     <span>Enter the Experience</span>
                     <span class="landing-enter__arrow" aria-hidden="true">→</span>
                 </button>
-                <p class="landing-note">An interactive comparison of Canada and the United States</p>
+                <p class="landing-note">An interactive comparison of Canada and Japan</p>
                 <p class="landing-media-credit">
                     <span>Opening photo: <a href="https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/" target="_blank" rel="noopener noreferrer">Misbaa eri / Pexels</a></span>
                     <span>Background video: <a href="https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/" target="_blank" rel="noopener noreferrer">Yan Krukau / Pexels</a></span>
@@ -1577,11 +2146,11 @@
                 <img class="landing-visual__photo" src="https://images.pexels.com/photos/31739411/pexels-photo-31739411.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="" decoding="async">
                 <div class="landing-visual__countries">
                     <span class="landing-visual__country">01 · Canada</span>
-                    <span class="landing-visual__country">02 · United States</span>
+                    <span class="landing-visual__country">02 · Japan</span>
                 </div>
                 <div class="landing-visual__content">
                     <p class="landing-visual__eyebrow">Cross-border perspectives</p>
-                    <p class="landing-visual__title">Canada &amp; United States</p>
+                    <p class="landing-visual__title">Canada &amp; Japan</p>
                     <p class="landing-visual__caption">Culture • Commerce • Connection</p>
                 </div>
             </div>
@@ -1600,7 +2169,7 @@
                 <article class="learning-step">
                     <span class="learning-step__index">02 • Compare</span>
                     <h3>Compare cultural dimensions</h3>
-                    <p>Use the interactive six-dimension radar to see where Canada and the United States differ or align.</p>
+                    <p>Use the interactive six-dimension radar to see where Canada and Japan differ or align.</p>
                     <button class="learning-step__button" type="button" data-learning-page="page-hofstede">Open the six dimensions <span aria-hidden="true">→</span></button>
                 </article>
                 <article class="learning-step">
@@ -1624,15 +2193,15 @@
         <header>
             <p class="eyebrow">Global Business • Cultural Perspectives</p>
             <h1>
-                <button class="title-art" id="title-art" type="button" aria-label="Animate the title: Canada and United States business culture" aria-pressed="false">
+                <button class="title-art" id="title-art" type="button" aria-label="Animate the title: Canada and Japan business culture" aria-pressed="false">
                     <span class="title-art__word">Canada</span>
                     <span class="title-art__word">&amp;</span>
-                    <span class="title-art__word">United States</span>
+                    <span class="title-art__word">Japan</span>
                 </button>
             </h1>
             <p class="intro">
                 A practical comparison of five business protocols and Hofstede's six cultural dimensions.
-                Select a topic to explore where Canadian and U.S. practices overlap and where emphasis may differ.
+                Select a topic to explore where Canadian and Japanese practices overlap and where emphasis may differ.
             </p>
         </header>
 
@@ -1646,7 +2215,7 @@
         <section class="page-panel" id="page-basic-info" role="tabpanel" aria-labelledby="tab-basic-info" tabindex="0" data-page-view>
             <section class="content-section" aria-labelledby="basic-info-title">
                 <h2 class="content-section__heading" id="basic-info-title">Country Basic Information</h2>
-                <p class="content-section__intro">Select Canada or the United States to view its capital, region, currency, languages, and business overview.</p>
+                <p class="content-section__intro">Select Canada or Japan to view its capital, region, currency, languages, and business overview.</p>
         <section class="comparison" aria-label="Business culture comparison">
             <article class="country-card country-card--canada" data-country="canada" tabindex="0" role="button" aria-label="View basic information about Canada" aria-haspopup="dialog" aria-controls="country-dialog" aria-expanded="false">
                 <div class="country-card__content">
@@ -1661,23 +2230,23 @@
                 <span class="country-card__cta">View basic information <span aria-hidden="true">→</span></span>
             </article>
 
-            <article class="country-card country-card--united-states" data-country="united-states" tabindex="0" role="button" aria-label="View basic information about the United States" aria-haspopup="dialog" aria-controls="country-dialog" aria-expanded="false">
+            <article class="country-card country-card--japan" data-country="japan" tabindex="0" role="button" aria-label="View basic information about Japan" aria-haspopup="dialog" aria-controls="country-dialog" aria-expanded="false">
                 <div class="country-card__content">
-                    <h2>United States</h2>
+                    <h2>Japan</h2>
                     <h3>Communication</h3>
-                    <p>Often direct and confident, with a focus on clarity and practical outcomes.</p>
+                    <p>Often indirect, courteous, and attentive to group harmony and context.</p>
                     <h3>Decision-Making</h3>
-                    <p>Teams may prioritize speed, individual initiative, and measurable results.</p>
+                    <p>Teams may use nemawashi, building consensus before a formal decision is announced.</p>
                     <h3>Professional Etiquette</h3>
-                    <p>Networking, clear goals, and proactive participation are often important.</p>
+                    <p>Formal introductions, punctuality, business cards, and respect for hierarchy are important.</p>
                 </div>
                 <span class="country-card__cta">View basic information <span aria-hidden="true">→</span></span>
             </article>
         </section>
 
         <p class="note">
-            The assignment cautions that the United States and Canada are culturally similar. This comparison
-            keeps the requested U.S. pairing and makes those similarities explicit. National scores and etiquette
+            This comparison explores Canada and Japan across communication, decision-making, and cultural dimensions.
+            National scores and etiquette
             examples describe broad tendencies, not rules for individuals or every organization (The Culture Factor Group Oy, n.d.).
         </p>
             </section>
@@ -1687,8 +2256,8 @@
         <section class="content-section" aria-labelledby="protocols-title">
             <h2 class="content-section__heading" id="protocols-title">Business Etiquette Comparison</h2>
             <p class="content-section__intro">
-                Open each topic for a side-by-side overview. Both countries share many mainstream North American
-                workplace conventions; regional, industry, organizational, and individual differences matter.
+                Open each topic for a side-by-side overview. Regional, industry, organizational,
+                and individual differences matter across both countries.
                 The examples are practical generalizations, not prescriptions
                 (Vancouver Island University, n.d.; The Culture Factor Group Oy, n.d.).
             </p>
@@ -1702,11 +2271,11 @@
                             <p>A courteous greeting, a brief handshake where customary, and clear introductions are safe defaults. Use a person's stated name and pronunciation; in bilingual or multicultural settings, follow their language preference (The Culture Factor Group Oy, n.d.).</p>
                         </article>
                         <article class="protocol__country">
-                            <h3>United States</h3>
-                            <p>A brief handshake and a confident, friendly introduction are common in formal business settings. First names may be adopted quickly, but mirror the other person's level of formality.</p>
+                            <h3>Japan</h3>
+                            <p>Formal bows or handshakes may be used depending on the setting. Exchange business cards respectfully, with two hands and the Japanese side facing up, and match the other person's formality.</p>
                         </article>
                     </div>
-                    <p class="protocol__takeaway"><strong>Comparison:</strong> The opening is similar in both countries. A respectful greeting and attentive listening matter more than performing a stereotype.</p>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Courtesy and attentive listening matter in both countries; Japanese introductions may place more emphasis on hierarchy and formal exchange.</p>
                 </div>
             </details>
 
@@ -1719,11 +2288,11 @@
                             <p>Professional communication is generally clear and practical, with courtesy and tact helping keep disagreement constructive. Canada's low power-distance score is associated with accessible managers and information-sharing (The Culture Factor Group Oy, n.d.).</p>
                         </article>
                         <article class="protocol__country">
-                            <h3>United States</h3>
-                            <p>Communication is often informal, direct, and participative. Individuals may be expected to state their view, show initiative, and connect proposals to concrete outcomes (The Culture Factor Group Oy, n.d.).</p>
+                            <h3>Japan</h3>
+                            <p>Communication is often high-context and tactful. People may soften disagreement, listen for indirect signals, and prioritize harmony while still exchanging information through trusted relationships (The Culture Factor Group Oy, n.d.).</p>
                         </article>
                     </div>
-                    <p class="protocol__takeaway"><strong>Comparison:</strong> Both value clarity and participation. The U.S. style may sound more self-promotional or emphatic; in either country, adapt to the person and organization.</p>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Canada tends toward direct, accessible communication; Japan often adds greater indirectness and attention to context.</p>
                 </div>
             </details>
 
@@ -1736,11 +2305,11 @@
                             <p>Arrive on time for appointments and meetings. If delayed, send a prompt message with a realistic arrival estimate; do not assume a meeting can simply run late.</p>
                         </article>
                         <article class="protocol__country">
-                            <h3>United States</h3>
-                            <p>Be on time and respect scheduled start and end times. Calendars are often tightly managed, so raise schedule conflicts early and keep updates concise.</p>
+                            <h3>Japan</h3>
+                            <p>Arrive punctually and allow extra time for formal introductions or travel. Meeting preparation and advance materials are important, and discussions may extend while key stakeholders align.</p>
                         </article>
                     </div>
-                    <p class="protocol__takeaway"><strong>Comparison:</strong> Punctuality is a strong shared expectation. Build in travel time and communicate proactively in both countries (Vancouver Island University, n.d.).</p>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Punctuality is important in both countries, while Japanese meetings may include more emphasis on relationship-building and internal alignment.</p>
                 </div>
             </details>
 
@@ -1753,11 +2322,11 @@
                             <p>Send an agenda and relevant materials in advance. Meetings commonly allow time for questions and input; confirm responsibilities and next steps before closing.</p>
                         </article>
                         <article class="protocol__country">
-                            <h3>United States</h3>
-                            <p>State the objective, prepare supporting evidence, and keep discussion focused on decisions or actions. Participants may be expected to contribute ideas and clearly own follow-up tasks.</p>
+                            <h3>Japan</h3>
+                            <p>Send materials in advance and make meetings accessible to the full decision chain. Use nemawashi to test ideas privately and build support before an in-person or formal decision (The Culture Factor Group Oy, n.d.).</p>
                         </article>
                     </div>
-                    <p class="protocol__takeaway"><strong>Comparison:</strong> Preparation and participation are valued in both. A concise agenda, clear decision owner, and written action items work well across the border (Vancouver Island University, n.d.).</p>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Preparation is valued in both. Japan may require more consensus-building, while Canada may move toward explicit stakeholder input and a clear decision owner.</p>
                 </div>
             </details>
 
@@ -1770,11 +2339,11 @@
                             <p>Use evidence and a respectful, collaborative tone. Invite relevant stakeholders' input, explain trade-offs, and make the decision process and approval steps explicit.</p>
                         </article>
                         <article class="protocol__country">
-                            <h3>United States</h3>
-                            <p>Present a clear proposal, measurable value, and a direct ask. Self-advocacy and individual initiative may be more visible; confirm who has authority to approve terms.</p>
+                            <h3>Japan</h3>
+                            <p>Present a detailed, credible proposal and show patience as stakeholders reach agreement. Confirm the relevant decision-makers and use a trusted intermediary when appropriate.</p>
                         </article>
                     </div>
-                    <p class="protocol__takeaway"><strong>Comparison:</strong> Both expect a credible case and clear next steps. The U.S. profile is somewhat more achievement-oriented, but do not infer an individual's negotiation style from a country score alone (The Culture Factor Group Oy, n.d.).</p>
+                    <p class="protocol__takeaway"><strong>Comparison:</strong> Both require a credible case and clear next steps. Japan may favor consensus and long-term relationship-building, while Canada tends to make approval steps and stakeholder input explicit.</p>
                 </div>
             </details>
         </section>
@@ -1797,11 +2366,11 @@
                 </p>
                 <div class="radar-toggle-row" role="group" aria-label="Show or hide country profiles">
                     <button class="radar-toggle" type="button" data-radar-toggle="canada" aria-controls="hofstede-radar" aria-pressed="true">Canada</button>
-                    <button class="radar-toggle" type="button" data-radar-toggle="united-states" aria-controls="hofstede-radar" aria-pressed="true">United States</button>
+                    <button class="radar-toggle" type="button" data-radar-toggle="japan" aria-controls="hofstede-radar" aria-pressed="true">Japan</button>
                 </div>
                 <div class="radar-layout">
                     <svg class="radar-chart" id="hofstede-radar" viewBox="0 0 760 600" role="group" aria-labelledby="radar-svg-title radar-svg-description">
-                        <title id="radar-svg-title">Canada and United States Hofstede radar chart</title>
+                        <title id="radar-svg-title">Canada and Japan Hofstede radar chart</title>
                         <desc id="radar-svg-description">An interactive six-axis hexagon with country scores from zero to one hundred. Use the labeled dimension controls to compare exact scores.</desc>
                     </svg>
                     <aside class="radar-insight" aria-live="polite" aria-atomic="true">
@@ -1809,7 +2378,7 @@
                         <h4 id="radar-insight-title">Power Distance</h4>
                         <div class="radar-insight__scores">
                             <span class="radar-insight__score">Canada<strong id="radar-score-canada">39</strong></span>
-                            <span class="radar-insight__score">United States<strong id="radar-score-us">40</strong></span>
+                            <span class="radar-insight__score">Japan<strong id="radar-score-japan">54</strong></span>
                         </div>
                         <p class="radar-insight__text" id="radar-insight-text">The scores are nearly identical, indicating similarly low acceptance of rigid hierarchy in this model.</p>
                     </aside>
@@ -1822,14 +2391,14 @@
             <h3 class="dimension-breakdown-title">Detailed Score Breakdown</h3>
             <div class="dimension-legend" aria-label="Chart legend">
                 <span><i aria-hidden="true"></i>Canada</span>
-                <span><i aria-hidden="true"></i>United States</span>
+                <span><i aria-hidden="true"></i>Japan</span>
             </div>
 
             <details class="dimension">
                 <summary class="dimension__summary">
                     <span class="dimension__title">Power Distance</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 39%"></span></span><span class="dimension__score">39</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 40%"></span></span><span class="dimension__score">40</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 54%"></span></span><span class="dimension__score">54</span></span>
                 </summary>
                 <div class="dimension__explanation"><p>Nearly identical scores suggest similarly low acceptance of rigid hierarchy. Both profiles describe accessible managers and consultation; status is generally less important than useful expertise (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
@@ -1838,45 +2407,45 @@
                 <summary class="dimension__summary">
                     <span class="dimension__title">Individualism</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 72%"></span></span><span class="dimension__score">72</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 60%"></span></span><span class="dimension__score">60</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 46%"></span></span><span class="dimension__score">46</span></span>
                 </summary>
-                <div class="dimension__explanation"><p>Both are individualist on this model, with personal initiative and responsibility emphasized. Canada's score is higher in this dataset; this should not be read as a claim that every Canadian is more individualistic than every American (The Culture Factor Group Oy, n.d.).</p></div>
+                <div class="dimension__explanation"><p>Canada is more individualist on this model, while Japan gives greater weight to group membership and harmony. National averages should not predict individual behavior (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
 
             <details class="dimension">
                 <summary class="dimension__summary">
                     <span class="dimension__title">Motivation towards Achievement and Success</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 52%"></span></span><span class="dimension__score">52</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 62%"></span></span><span class="dimension__score">62</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 95%"></span></span><span class="dimension__score">95</span></span>
                 </summary>
-                <div class="dimension__explanation"><p>The United States scores higher, indicating a stronger average emphasis on competition, visible achievement, and material rewards. Canada's score is closer to the middle, with a comparatively greater emphasis on quality of life and balance (The Culture Factor Group Oy, n.d.).</p></div>
+                <div class="dimension__explanation"><p>Japan scores much higher, indicating a strong cultural emphasis on achievement and competition. Canada's score is closer to the middle, with comparatively more emphasis on quality of life and balance (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
 
             <details class="dimension">
                 <summary class="dimension__summary">
                     <span class="dimension__title">Uncertainty Avoidance</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 48%"></span></span><span class="dimension__score">48</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 46%"></span></span><span class="dimension__score">46</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 92%"></span></span><span class="dimension__score">92</span></span>
                 </summary>
-                <div class="dimension__explanation"><p>The scores are close and below the midpoint. Both profiles are relatively open to new ideas and tolerate some ambiguity; neither score means that organizations do not need plans, evidence, or compliance processes (The Culture Factor Group Oy, n.d.).</p></div>
+                <div class="dimension__explanation"><p>Japan scores very high on uncertainty avoidance, suggesting a stronger preference for structure and risk control. Canada's lower score indicates more comfort with flexibility and ambiguity (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
 
             <details class="dimension">
                 <summary class="dimension__summary">
                     <span class="dimension__title">Long-Term Orientation</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 54%"></span></span><span class="dimension__score">54</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 50%"></span></span><span class="dimension__score">50</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 88%"></span></span><span class="dimension__score">88</span></span>
                 </summary>
-                <div class="dimension__explanation"><p>Both scores are near the midpoint, with Canada modestly higher. The model suggests a somewhat more pragmatic, future-oriented tendency in Canada; the United States shows a mixed profile rather than a strong preference (The Culture Factor Group Oy, n.d.).</p></div>
+                <div class="dimension__explanation"><p>Japan is strongly long-term oriented, with greater emphasis on persistence and future preparation. Canada's midpoint score suggests a more mixed profile (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
 
             <details class="dimension">
                 <summary class="dimension__summary">
                     <span class="dimension__title">Indulgence</span>
                     <span class="dimension__bar-row"><span>Canada</span><span class="dimension__track"><span class="dimension__bar" style="width: 68%"></span></span><span class="dimension__score">68</span></span>
-                    <span class="dimension__bar-row"><span>United States</span><span class="dimension__track"><span class="dimension__bar dimension__bar--us" style="width: 68%"></span></span><span class="dimension__score">68</span></span>
+                    <span class="dimension__bar-row"><span>Japan</span><span class="dimension__track"><span class="dimension__bar dimension__bar--japan" style="width: 42%"></span></span><span class="dimension__score">42</span></span>
                 </summary>
-                <div class="dimension__explanation"><p>The scores are identical in this model. Both societies are classified as relatively indulgent, associated with a stronger emphasis on leisure and enjoying life; this does not describe every person's priorities (The Culture Factor Group Oy, n.d.).</p></div>
+                <div class="dimension__explanation"><p>Canada is more indulgent than Japan on this model. Japan's lower score is associated with greater restraint and a stronger emphasis on duty and conformity (The Culture Factor Group Oy, n.d.).</p></div>
             </details>
 
             <p class="note">
@@ -1891,8 +2460,10 @@
             <h2 id="references-title">APA References (7th Edition)</h2>
             <ol>
                 <li id="ref-hofstede">Hofstede, G. (2011). Dimensionalizing cultures: The Hofstede model in context. <em>Online Readings in Psychology and Culture, 2</em>(1). <a href="https://doi.org/10.9707/2307-0919.1014" target="_blank" rel="noopener noreferrer">https://doi.org/10.9707/2307-0919.1014</a></li>
-                <li id="ref-culture-factor">The Culture Factor Group Oy. (n.d.). <em>Country comparison tool</em>. Retrieved November 27, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states" target="_blank" rel="noopener noreferrer">https://www.theculturefactor.com/country-comparison-tool?countries=canada%2Cunited+states</a></li>
+                <li id="ref-culture-factor">The Culture Factor Group Oy. (n.d.). <em>Country comparison tool</em>. Retrieved November 27, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool?countries=canada%2CJapan" target="_blank" rel="noopener noreferrer">https://www.theculturefactor.com/country-comparison-tool?countries=canada%2CJapan</a></li>
                 <li id="ref-viu">Vancouver Island University. (n.d.). <em>Professional business etiquette</em>. <a href="https://services.viu.ca/career-studio/professional-business-etiquette" target="_blank" rel="noopener noreferrer">https://services.viu.ca/career-studio/professional-business-etiquette</a></li>
+                <li id="ref-jetro">Japan External Trade Organization. (n.d.). <em>Investing in and starting a business in Japan</em>. <a href="https://www.jetro.go.jp/en/invest/setting_up/section1/page1.html" target="_blank" rel="noopener noreferrer">https://www.jetro.go.jp/en/invest/setting_up/section1/page1.html</a></li>
+                <li id="ref-japan-business">Japan National Tourism Organization. (n.d.). <em>Business in Japan</em>. <a href="https://www.japan.travel/en/business/" target="_blank" rel="noopener noreferrer">https://www.japan.travel/en/business/</a></li>
                 <li id="ref-pexels-photo">Misbaa eri. (2025, April 22). <em>Business meeting in modern conference room</em> [Photograph]. Pexels. <a href="https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/photo/business-meeting-in-modern-conference-room-31739411/</a></li>
                 <li id="ref-pexels-video">Krukau, Y. (2021, April 28). <em>A group of people in a meeting</em> [Video]. Pexels. <a href="https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/" target="_blank" rel="noopener noreferrer">https://www.pexels.com/video/a-group-of-people-in-a-meeting-7692854/</a></li>
             </ol>
@@ -1937,16 +2508,16 @@
                 region: "North America",
                 currency: "Canadian dollar (CAD)",
                 languages: "English and French are official languages.",
-                business: "Major sectors include services, energy, natural resources, manufacturing, and technology. Trade with the United States is especially significant."
+                business: "Major sectors include services, energy, natural resources, manufacturing, and technology. Trade with Japan is part of Canada's broader international commerce."
             },
-            "united-states": {
-                name: "United States",
-                summary: "A federal republic in North America with a large, diverse economy and global commercial reach.",
-                capital: "Washington, D.C.",
-                region: "North America",
-                currency: "United States dollar (USD)",
-                languages: "English is most widely used; Spanish is also widely spoken.",
-                business: "Major sectors include services, technology, finance, manufacturing, healthcare, and retail. Business practices vary widely across industries and states."
+            japan: {
+                name: "Japan",
+                summary: "An island nation in East Asia and a constitutional monarchy with a highly developed economy.",
+                capital: "Tokyo",
+                region: "East Asia",
+                currency: "Japanese yen (JPY)",
+                languages: "Japanese is the official and predominant language.",
+                business: "Major sectors include manufacturing, automotive, electronics, finance, technology, and services. Long-term relationships, consensus, and attention to process are important in many organizations."
             }
         };
         const countryDialogFields = {
@@ -2008,38 +2579,38 @@
             {
                 name: "Power Distance",
                 canada: 39,
-                unitedStates: 40,
-                explanation: "The scores are nearly identical, indicating similarly low acceptance of rigid hierarchy in this model."
+                japan: 54,
+                explanation: "Japan is more accepting of hierarchy than Canada, although both include consultation and respectful access to managers."
             },
             {
                 name: "Individualism",
                 canada: 72,
-                unitedStates: 60,
-                explanation: "Both countries are individualist on this model. Canada's score is higher; national averages do not predict individual behavior."
+                japan: 46,
+                explanation: "Canada is more individualist, while Japan places greater emphasis on group membership and harmony."
             },
             {
                 name: "Motivation towards Achievement and Success",
                 canada: 52,
-                unitedStates: 62,
-                explanation: "The United States scores higher, indicating a stronger average emphasis on competition and visible achievement."
+                japan: 95,
+                explanation: "Japan scores much higher, indicating a stronger emphasis on achievement and visible success."
             },
             {
                 name: "Uncertainty Avoidance",
                 canada: 48,
-                unitedStates: 46,
-                explanation: "The scores are close, indicating relatively similar comfort with ambiguity in this model."
+                japan: 92,
+                explanation: "Japan is much more comfortable with formal structures and rules designed to control uncertainty, while Canada is more tolerant of ambiguity."
             },
             {
                 name: "Long-Term Orientation",
                 canada: 54,
-                unitedStates: 50,
-                explanation: "Both scores are near the midpoint; Canada is modestly more pragmatic and future-oriented on this measure."
+                japan: 88,
+                explanation: "Japan is strongly long-term oriented, while Canada's score indicates a more mixed pragmatic profile."
             },
             {
                 name: "Indulgence",
                 canada: 68,
-                unitedStates: 68,
-                explanation: "The scores are identical. In this model, higher indulgence is associated with greater emphasis on leisure and enjoying life."
+                japan: 42,
+                explanation: "Canada is more indulgent, while Japan has a lower score associated with restraint and duty."
             }
         ];
         const radarNamespace = "http://www.w3.org/2000/svg";
@@ -2116,17 +2687,17 @@
             "data-country": "canada",
             points: formatRadarPoints((dimension) => dimension.canada)
         });
-        const unitedStatesShape = createRadarElement("polygon", {
-            class: "radar-series radar-series--us",
-            "data-country": "united-states",
-            points: formatRadarPoints((dimension) => dimension.unitedStates)
+        const japanShape = createRadarElement("polygon", {
+            class: "radar-series radar-series--japan",
+            "data-country": "japan",
+            points: formatRadarPoints((dimension) => dimension.japan)
         });
         radarSvg.appendChild(canadaShape);
-        radarSvg.appendChild(unitedStatesShape);
+        radarSvg.appendChild(japanShape);
 
         radarDimensions.forEach((dimension, index) => {
             const canadaPoint = getRadarPoint(dimension.canada, index);
-            const unitedStatesPoint = getRadarPoint(dimension.unitedStates, index);
+            const japanPoint = getRadarPoint(dimension.japan, index);
             radarSvg.appendChild(createRadarElement("circle", {
                 class: "radar-marker radar-marker--canada",
                 "data-country": "canada",
@@ -2136,10 +2707,10 @@
                 "aria-hidden": "true"
             }));
             radarSvg.appendChild(createRadarElement("circle", {
-                class: "radar-marker radar-marker--us",
-                "data-country": "united-states",
-                cx: unitedStatesPoint.x,
-                cy: unitedStatesPoint.y,
+                class: "radar-marker radar-marker--japan",
+                "data-country": "japan",
+                cx: japanPoint.x,
+                cy: japanPoint.y,
                 r: 5,
                 "aria-hidden": "true"
             }));
@@ -2148,7 +2719,7 @@
         const radarInsightFields = {
             title: document.querySelector("#radar-insight-title"),
             canada: document.querySelector("#radar-score-canada"),
-            unitedStates: document.querySelector("#radar-score-us"),
+            japan: document.querySelector("#radar-score-japan"),
             explanation: document.querySelector("#radar-insight-text")
         };
         const radarLabelGroups = [];
@@ -2157,7 +2728,7 @@
             const dimension = radarDimensions[index];
             radarInsightFields.title.textContent = dimension.name;
             radarInsightFields.canada.textContent = String(dimension.canada);
-            radarInsightFields.unitedStates.textContent = String(dimension.unitedStates);
+            radarInsightFields.japan.textContent = String(dimension.japan);
             radarInsightFields.explanation.textContent = dimension.explanation;
             radarLabelGroups.forEach((group, groupIndex) => {
                 group.setAttribute("aria-pressed", String(groupIndex === index));
@@ -2181,7 +2752,7 @@
                 role: "button",
                 tabindex: "0",
                 "aria-pressed": String(index === 0),
-                "aria-label": `${dimension.name}. Canada ${dimension.canada}; United States ${dimension.unitedStates}. Select to show interpretation.`,
+                "aria-label": `${dimension.name}. Canada ${dimension.canada}; Japan ${dimension.japan}. Select to show interpretation.`,
                 "data-dimension-index": index
             });
             labelGroup.appendChild(createRadarElement("rect", {
